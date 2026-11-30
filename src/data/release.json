@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "9727fe816fcb590dcb90494c0617f3d4cb5c2a92",
+    "sha": "9b4390c1dcf017fdd5d4b0747440a17936141b41",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.41.3 — In development\n\n[Release scope and validation](docs/0.41.3-review.md)\n\nMakes the RAM Cleaner one click away, keeps the process inspector and\nnavigation at widths they can be read at, and shows when a table or list\nhas columns past its right edge.\n\n### Added\n\n- **Free memory from anywhere**: A **Free memory now** button in the\n  status bar and a tray menu item trim the working sets of running apps\n  without opening the Toolkit, and report what was freed as a\n  notification. Right-clicking the button opens the RAM Cleaner, and\n  Quick navigation finds Toolkit tools by name (such as \"ram cleaner\")\n  and opens their subtab.\n- **More columns indicator**: Tables and inspector lists that are wider\n  than their space (Processes, Ports, Kill list, Limits, Find, Governor's\n  managed processes, and the inspector's Threads, Handles, Windows,\n  Environment, Memory map, and Security groups and privileges) fade their\n  cut edge and show a **More columns** button that\n  scrolls to the hidden columns. On a narrow or one-row list the button\n  shows only its arrow.\n\n### Changed\n\n- **Process inspector width**: The inspector can no longer be dragged\n  narrower than 300 px, wider than 640 px, or so wide that the process\n  table falls below 420 px. Dragging its edge toward the window edge shows **Release to\n  close**, and releasing there hides the inspector. In a narrow window the\n  navigation collapses to its icon rail before the inspector or the table\n  is squeezed."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-11-27T19:01:42.165Z",
-  "contentHash": "7f9627a7ca220c8f9f2a9ef36aa2492be2d4621e088173292068a3928b9abab0"
+  "checkedAt": "2026-11-30T22:39:46.475Z",
+  "contentHash": "0c80ce4f7405f54223e75031f0c646318578bd08572b921754bf95628308d0f0"
 }
