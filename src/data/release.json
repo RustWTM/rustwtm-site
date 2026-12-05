@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "9b4390c1dcf017fdd5d4b0747440a17936141b41",
+    "sha": "5502daad039402be2208637e54cbd64f0f6fcda8",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.41.4 — In development\n\n[Release scope and validation](docs/0.41.4-review.md)\n\nFixes found by an evidence-led audit: every fix below was first reproduced\nby a test on 0.41.3, and nearly all are covered by a test now.\n\n### Changed\n\n- **Stricter kill and rule guards**: A `[[kill]]` entry or a `[[rule]]`\n  that ends programs, whose name matches every program, is refused when its\n  command line is only wildcards with a `*` (such as `?*`), as `**` already\n  was. A rule with `cpu_cap_relative` now needs `when.cpu_above` above 0.\n  A configuration that relied on either is not loaded; the previous one\n  stays in force.\n- **Cleanup and junctions**: A cleanup folder that is itself a junction or\n  link (for example a cache moved to another drive) is skipped, like the\n  links inside cleanup folders already were.\n\n### Fixed\n\n- **Process trees**: Ending the tree of a protected process (such as\n  `wtm kill -t services`) no longer ends the processes under it.\n- **Disk cleanup**: A cleanup folder that was a junction could lead the\n  cleanup to delete files in the folder it pointed to.\n- **Windows tweaks**: A tweak that failed partway (an administrator-only\n  setting without elevation) left the settings it had already changed\n  without a backup, so they could not be undone. A tweak that changed\n  nothing no longer offers an undo.\n- **Security scan**: A system process name in a folder such as\n  `C:\\WindowsUpdate` was taken as inside the Windows folder, and a folder\n  next to RustWTM's own as RustWTM; both are judged by whole folder names\n  now.\n- **Secrets and names leaving the PC**: Quoted secret values\n  (`--password=\"…\"`, `Password='…'`) are masked; the assistant's default\n  question about a process masks the account name like the facts; the\n  support bundle hides process names that contain spaces or start a\n  longer name, and no longer quotes the configuration file through a\n  failed reload's event.\n- **Core placement**: A strict `[[pin]]` on the cores another entry had\n  already given the app now applies hard affinity, and a separation group\n  no longer gives a lighter-weighted app more cores than heavier ones.\n- **Telegram bot**: A batch of long alerts, or a reply echoing a long\n  process or service name, could exceed Telegram's limit and was never\n  sent; CPU that could not be measured showed as `NaN%`.\n  `telegram.toml` errors on a key at the start of a line named the line\n  before it.\n- **Processes**: A user row's PID and start time came from an arbitrary\n  app instead of the user's oldest process; an app row was labelled\n  Suspended when only its oldest process was, and Not responding only when\n  its oldest process was.\n- **Display**: Sizes and bit rates just under the next unit read as\n  `1024 KiB` or `1000 kbit/s`; integrity levels between the known ones\n  sorted above Protected; a search that hid every package update said all\n  packages were up to date.\n- **Documentation**: `protect_foreground` is documented under\n  `[governor]`, where it is read."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-11-30T23:09:39.201Z",
-  "contentHash": "68687ddf82d708bbd206c0c5f9bebef94f0b5fd95eff3fe1519290fca066e4f5"
+  "checkedAt": "2026-12-05T11:55:22.124Z",
+  "contentHash": "bb6ee0384e6a4733694e1a88e00a90c4434d1d36f2678bb82e1089a98f275ad9"
 }
