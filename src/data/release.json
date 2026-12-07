@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "5502daad039402be2208637e54cbd64f0f6fcda8",
+    "sha": "f61b8a8294ec2b2143f2383d30d8a024aebfd6f4",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Changed\n\n- **Permission refusals say what is at fault**: When administrator startup,\n  the Task Manager replacement or the Windows PowerShell check refuses a\n  program because someone other than SYSTEM, Administrators or\n  TrustedInstaller could change it, the message now adds a line naming the\n  first file or folder at fault and why, such as its owner or the account\n  allowed to change it. The check itself is unchanged."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-05T12:42:41.795Z",
-  "contentHash": "644c4e2867be74fed121720c7f019bc3926ef6e63129456c0d3325d2cb0d488f"
+  "checkedAt": "2026-12-07T19:48:11.911Z",
+  "contentHash": "a0cb31ce37926434ed7fe5ff9e35eb35b0063e9d22a06fe1500115995f1df428"
 }
