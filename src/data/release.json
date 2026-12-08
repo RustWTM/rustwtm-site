@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "b95cbf80d5ad67ce588579b2ebafcb12467bab13",
+    "sha": "4f537ca9e5acc35eab3f49eef4bcd671fbc97ad7",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Fixed\n\n- **Service start no longer waits on the data folder check**: The service\n  now tells Windows it is starting before it checks and secures its data\n  folder, instead of after. A slow check on a large folder could otherwise\n  run into Windows' 30-second start limit, which makes an installation roll\n  back with error 1920."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-08T09:40:25.533Z",
-  "contentHash": "9052a71265f1d69a9cac98884239908c2a54a8e88b3c74697c599b3fa9ae4bfa"
+  "checkedAt": "2026-12-08T21:45:19.428Z",
+  "contentHash": "da9b86c2aca7500c3a9e47601619d94c28dfeb9b8465bef80aaff8acae3731cf"
 }
