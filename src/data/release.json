@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "afaa15a1d02ea260b02e95815df36164b71500a8",
+    "sha": "b95cbf80d5ad67ce588579b2ebafcb12467bab13",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Changed\n\n- **Permission refusals say what is at fault**: When administrator startup,\n  the Task Manager replacement or the Windows PowerShell check refuses a\n  program because someone other than SYSTEM, Administrators or\n  TrustedInstaller could change it, the message now adds a line naming the\n  first file or folder at fault and why, such as its owner or the account\n  allowed to change it. The check itself is unchanged.\n\n### Fixed\n\n- **Window left on a disconnected monitor**: After undocking, or any change\n  of monitors while RustWTM ran, showing its window from the tray, a second\n  start, the global shortcut or an alert brought it back where it was, on a\n  monitor that was gone, until RustWTM was restarted. When too little of its\n  title bar lies on a connected monitor to grab it, the window is now moved to\n  the middle of the primary monitor first, shrunk to fit if larger. A\n  maximized window is maximized again on the primary monitor, and a minimized\n  or maximized one restores to the moved position (#7)."
+    "unreleased": "## v0.41.5 — In development\n\n[Release scope and validation](docs/0.41.5-review.md)\n\n### Changed\n\n- **Permission refusals say what is at fault**: When administrator startup,\n  the Task Manager replacement or the Windows PowerShell check refuses a\n  program because someone other than SYSTEM, Administrators or\n  TrustedInstaller could change it, the message now adds a line naming the\n  first file or folder at fault and why, such as its owner or the account\n  allowed to change it. The check itself is unchanged.\n\n### Fixed\n\n- **Window left on a disconnected monitor**: After undocking, or any change\n  of monitors while RustWTM ran, showing its window from the tray, a second\n  start, the global shortcut or an alert brought it back where it was, on a\n  monitor that was gone, until RustWTM was restarted. When too little of its\n  title bar lies on a connected monitor to grab it, the window is now moved to\n  the middle of the primary monitor first, shrunk to fit if larger. A\n  maximized window is maximized again on the primary monitor, and a minimized\n  or maximized one restores to the moved position (#7)."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-08T08:48:01.692Z",
-  "contentHash": "89342359994748245ac4ba76d9f429a192450c65e9173b0e1e6df1bbb9dfb8e1"
+  "checkedAt": "2026-12-08T09:23:37.983Z",
+  "contentHash": "952a0feb2c705b3dea0106842cc672296e9153c81fbaf9466c8438e0a06c3faa"
 }
