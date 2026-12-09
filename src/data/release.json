@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "9612129b101ccba6aa2901e2dbbe7093496cb258",
+    "sha": "33dc491cfa21d4d8fc7e44278b7025b8b3bc5341",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Fixed\n\n- **Runs without the Visual C++ Redistributable**: The programs now carry\n  the C runtime they need instead of loading `VCRUNTIME140.dll`. On a\n  Windows without the Visual C++ Redistributable the service could not\n  start at all, so installing failed with error 1920 (#11).\n- **Service start no longer waits on the data folder check**: The service\n  now tells Windows it is starting before it checks and secures its data\n  folder, instead of after. A slow check on a large folder could otherwise\n  run into Windows' 30-second start limit, which makes an installation roll\n  back with error 1920.\n- **App capability entries no longer fail the permission checks**: The\n  checks on who may change a program or folder (administrator startup,\n  the Task Manager replacement, the Windows PowerShell path and the\n  service's own folders) ignore access entries for app packages and their\n  capabilities (SIDs starting `S-1-15-2-` or `S-1-15-3-`). Windows\n  lets an app container do only what its user may also do, so such an\n  entry gives nobody a right they lack without it. One on `C:\\` made the\n  Windows PowerShell path untrusted (#8)."
+    "unreleased": "## v0.41.6 — In development\n\n[Release scope and validation](docs/0.41.6-review.md)\n\n### Fixed\n\n- **Runs without the Visual C++ Redistributable**: The programs now carry\n  the C runtime they need instead of loading `VCRUNTIME140.dll`. On a\n  Windows without the Visual C++ Redistributable the service could not\n  start at all, so installing failed with error 1920 (#11).\n- **Service start no longer waits on the data folder check**: The service\n  now tells Windows it is starting before it checks and secures its data\n  folder, instead of after. A slow check on a large folder could otherwise\n  run into Windows' 30-second start limit, which makes an installation roll\n  back with error 1920.\n- **App capability entries no longer fail the permission checks**: The\n  checks on who may change a program or folder (administrator startup,\n  the Task Manager replacement, the Windows PowerShell path and the\n  service's own folders) ignore access entries for app packages and their\n  capabilities (SIDs starting `S-1-15-2-` or `S-1-15-3-`). Windows\n  lets an app container do only what its user may also do, so such an\n  entry gives nobody a right they lack without it. One on `C:\\` made the\n  Windows PowerShell path untrusted (#8)."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-09T20:39:59.671Z",
-  "contentHash": "38e20924345ff3b6356842865b5859f30ff7ba130ca3203fabf4becd2baefd72"
+  "checkedAt": "2026-12-09T20:44:56.717Z",
+  "contentHash": "1e97add5b8003b4e3704bc3dfb0cc01ddde0f5330190e772e7cc76f2dcd42d36"
 }
