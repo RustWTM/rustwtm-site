@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "33dc491cfa21d4d8fc7e44278b7025b8b3bc5341",
+    "sha": "8239ab1225593904f480099a94dcc86bfc6870b7",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Fixed\n\n- **Sensors name the missing PawnIO driver**: CPU temperature, power,\n  voltage and clocks are read through the PawnIO driver. When it is not\n  installed, the library reads zeros without an error, so the effective\n  and average clocks showed 0 MHz as if measured. These readings now show\n  as unavailable. The notice says that PawnIO is missing and how to install\n  it (then restart the RustWTM service or Windows), and no longer appears\n  when the driver is present. Without\n  administrator rights it asks for those instead of always pointing to the\n  service (#19)."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-09T21:49:39.035Z",
-  "contentHash": "5afe5654b58a36902c60b47ac3d60015e50a0f0b7e6732e7ed3ac529e2a41c16"
+  "checkedAt": "2026-12-10T16:18:59.266Z",
+  "contentHash": "38b9e8441a2cdd0d0f2a8e3a830232fefced03902fb35f4b922c14416c6f08cb"
 }
