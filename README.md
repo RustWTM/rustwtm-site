@@ -28,11 +28,11 @@ Open `http://localhost:4173`. The preview serves `out/`, including a real 404 re
 - `config/product.json`: the domain, active product repository, future repository and website repository. Product URLs are derived from this file.
 - `src/data/release.json`: the verified product snapshot: stable release assets, published release notes, source changelog and a content hash. The updater uses the immutable product repository ID, bounded GitHub API reads, atomic replacement and a last-good cache. `--strict` is used by automation; ordinary local builds retain a verified cache during API outages.
 - `src/data/release.json.presentation`: the exact-release gallery, hero image, dimensions and per-image hashes. `src/data/gallery.ts` defines its UI contract.
-- `src/lib/release-highlights.ts`: deterministic homepage cards derived from the published release notes, preserving the full selected bullet context.
+- `src/lib/release-highlights.ts`: expandable homepage highlights from the published release notes. Each item retains the full selected bullet.
 - `public/brand/`: original vector icon plus outlined light/dark wordmarks. Original icon geometry is preserved.
 - `public/screenshots/`: optimized, full-aspect WebP product captures. Illustrative fixture data is identified on the page.
 - `public/fonts/`: self-hosted variable Latin fonts and their licenses. Only Space Grotesk and JetBrains Mono are loaded. `--font-quicksand` is defined as a reserved design token, without adding another font download.
-- `src/app/globals.css`: central theme, resource-color, layout and motion tokens.
+- `src/app/globals.css`: central theme, resource-color, layout and motion tokens. `src/app/home.css` styles the homepage preview, gallery and release highlights.
 - `docs/RESEARCH.md`: product sources, design references, version verification and content limits.
 - `docs/VALIDATION.md`: observed checks and live publication evidence.
 
@@ -44,7 +44,7 @@ The immutable `repositoryId` in `config/product.json` follows owner/name transfe
 
 ## Automatic release presentation
 
-Every future product release renders its own interface in the product's Windows CI and publishes `rustwtm-website-media.zip` with a SHA-256 sidecar. The website updater validates the official tag commit, archive digest, each image hash and bounded manifest before importing content-addressed WebP files. All visible screenshots, the hero, their version captions and the gallery entries come from the same atomic product snapshot. Homepage cards follow the stable release's notes automatically; unreleased entries are excluded.
+Every future product release renders its own interface in the product's Windows CI and publishes `rustwtm-website-media.zip` with a SHA-256 sidecar. The website updater validates the official tag commit, archive digest, each image hash and bounded manifest before importing content-addressed WebP files. All visible screenshots, the hero, their version captions and the gallery entries come from the same atomic product snapshot. Homepage highlights follow the stable release's notes automatically; unreleased entries are excluded.
 
 The required media contract begins at v0.30.0. An incomplete or mismatched package stops automatic publication and preserves the last complete website. No visitor telemetry is captured; the actual application renderer uses fixture data. See [automatic updates](docs/AUTOMATIC_UPDATES.md) for the producer and consumer contract.
 
@@ -68,7 +68,7 @@ Theme selection offers Light, Dark and System, uses native radio-button keyboard
 
 The resource field uses bounded, resource-colored paths, magnetic pointer response and short-lived click waves. `src/lib/motion.ts` owns the frame loop and geometry; deterministic tests cover cancellation, stale callbacks, visibility, throttling and bounded field sizes. The footer includes the animated Oxog studio signature, controlled by the same motion preference and viewport observer. Mobile navigation and Appearance are mutually exclusive and support Escape.
 
-Gallery tabs use arrow keys, Home and End. Screenshot enlargement uses a native modal dialog with Escape, focus containment and focus restoration. Code copying reports success or offers selected text if clipboard access is unavailable. The site contains no analytics, accounts or computer monitoring.
+The hero starts on the release preview and offers additional workspaces when available. The gallery uses a vertical tab list on desktop and a native picker on smaller screens. Both layouts include previous and next buttons. Tabs support arrow keys, Home and End. The native screenshot dialog supports actual size, fit to view, Escape and focus restoration. Code copying reports success or offers selected text if clipboard access is unavailable. The site contains no analytics, accounts or computer monitoring.
 
 ## Licensing
 

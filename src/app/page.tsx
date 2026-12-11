@@ -1,7 +1,7 @@
+import "./home.css";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Icon, WindowsIcon } from "@/components/icons";
-import { ScreenshotLightbox } from "@/components/lightbox";
+import { ProductPreview } from "@/components/product-preview";
 import { Gallery } from "@/components/gallery";
 import { Governor } from "@/components/governor";
 import { CopyCode } from "@/components/copy-code";
@@ -21,7 +21,7 @@ const capabilities = [
     icon: "cpu" as const,
     title: "Every process. The full picture.",
     description:
-      "List, Tree or Apps views. Searchable columns, live values and an inspector that stays out of your way.",
+      "Group processes by app or follow a process tree. Inspect threads, open handles and memory maps.",
     label: "PROCESS WORKSPACE",
     color: "cpu",
   },
@@ -29,7 +29,7 @@ const capabilities = [
     icon: "activity" as const,
     title: "Follow the spike to its source.",
     description:
-      "CPU, memory, GPU, disk and network. A shared timeline with real timestamps and explicit sampling gaps.",
+      "Select a CPU spike to see which process was busiest at that moment when process history is available.",
     label: "RESOURCE MONITORING",
     color: "memory",
   },
@@ -74,8 +74,26 @@ const faq = [
 ];
 const notes = release.history.find((item) => item.version === release.version);
 const highlights = releaseHighlights(notes?.body || notes?.changelog || "");
-const gallery = release.presentation.captures;
-const heroCapture = gallery.find((capture) => capture.id === release.presentation.hero)!;
+const featured = [
+  "processes",
+  "quick-setup",
+  "performance",
+  "toolkit",
+  "cores",
+  "app-power",
+  "governor",
+];
+function galleryRank(id: string) {
+  const index = featured.indexOf(id);
+  return index < 0 ? featured.length : index;
+}
+const gallery = [...release.presentation.captures].sort(
+  (a, b) => galleryRank(a.id) - galleryRank(b.id),
+);
+const previews = [release.presentation.hero, "processes", "governor", "overview"]
+  .filter((id, index, ids) => ids.indexOf(id) === index)
+  .flatMap((id) => gallery.filter((capture) => capture.id === id))
+  .slice(0, 3);
 export default function Home() {
   return (
     <main id="main">
@@ -97,129 +115,116 @@ export default function Home() {
           }),
         }}
       />
-      <section className="hero container" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <a className="release-pill" href={releaseNotesHref}>
-            <span className="status-dot" />
-            <span className="mono">{release.version}</span>
-            <span className="pill-divider" />
-            <span>See what’s new</span>
-            <Icon name="arrow" size={15} />
-          </a>
-          <div className="eyebrow hero-eyebrow">THE WINDOWS TASK MANAGER, RECONSIDERED</div>
-          <h1 id="hero-title">
-            A clearer view.
-            <br />A{" "}
-            <span className="accent-word">
-              calmer PC.
-              <svg viewBox="0 0 350 18" fill="none" aria-hidden="true">
-                <path
-                  d="M3 12C92 2 226 1 347 9M12 17c102-9 221-10 327-5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-              </svg>
-            </span>
-          </h1>
-          <p className="hero-description">
-            See what’s running. Understand what’s slowing you down. Give your important apps room to
-            breathe.
-          </p>
-          <p className="hero-subcopy">
-            A native Windows task manager and configurable background governor. Built in Rust. Put
-            to work by you.
-          </p>
-          <div className="hero-cta">
-            <a className="button" href={download}>
-              <WindowsIcon />
-              Download for Windows
-              <Icon name="download" size={18} />
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="container hero-inner">
+          <div className="hero-copy">
+            <a className="release-pill" href={releaseNotesHref}>
+              <span className="status-dot" />
+              <span className="mono">{release.version}</span>
+              <span className="pill-divider" />
+              What’s new
+              <Icon name="arrow" size={15} />
             </a>
-            <Link className="button button-ghost" href="/#screenshots">
-              Take a closer look
-              <Icon name="arrow" size={17} />
-            </Link>
-          </div>
-          <div className="hero-meta">
-            <span>
-              <Icon name="check" size={14} />
-              Free & open source
-            </span>
-            <span>Windows 10 / 11 · x64</span>
-            <span>MIT licensed</span>
-          </div>
-        </div>
-        <div className="hero-product">
-          <div className="product-window">
-            <div className="window-bar">
-              <div>
-                <img src="/brand/rustwtm-icon.svg" width="18" height="18" alt="" />
-                <span>RustWTM</span>
-                <span className="muted">/</span>
-                <span className="muted">Performance</span>
-              </div>
-              <span className="window-controls" aria-hidden="true">
-                ─ &nbsp; □ &nbsp; ×
-              </span>
+            <h1 id="hero-title">
+              A clearer view.
+              <br />
+              <span className="accent-text">A calmer PC.</span>
+            </h1>
+            <p className="hero-description">
+              <strong>RustWTM</strong> is a Windows task manager built in Rust. Trace CPU and memory
+              spikes to the apps behind them and set limits on background work.
+            </p>
+            <div className="hero-cta">
+              <a className="button" href={download}>
+                <WindowsIcon />
+                Download for Windows
+              </a>
+              <a className="button button-secondary" href="/#screenshots">
+                <span>
+                  Explore<span className="cta-detail"> the app</span>
+                </span>
+                <Icon name="arrow" size={17} />
+              </a>
             </div>
-            <ScreenshotLightbox
-              src={heroCapture.file}
-              width={heroCapture.width}
-              height={heroCapture.height}
-              alt="RustWTM Performance workspace with CPU, memory, GPU, disk and network charts and example data"
-              priority
+            <div className="hero-meta">
+              <span>
+                <Icon name="check" size={16} />
+                Free &amp; open source
+              </span>
+              <span>Windows 10 / 11 · x64</span>
+            </div>
+          </div>
+          <ProductPreview screens={previews} />
+        </div>
+        <svg
+          className="hero-traces"
+          viewBox="0 0 1440 150"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="trace-fill" x1="0" x2="0" y1="0" y2="1">
+              <stop stopColor="currentColor" stopOpacity=".22" />
+              <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+            </linearGradient>
+            <path
+              id="trace"
+              d="M-5 84 54 99 97 82 128 90 155 68 200 94 222 85 247 103 273 101 304 115 358 92 382 100 429 71 459 83 495 46 519 82 542 69 571 88 609 30 635 58 677 49 707 86 746 83 782 99 836 74 872 93 910 92 951 116 1022 88 1053 99 1098 78 1140 90 1190 57 1228 81 1262 64 1298 88 1349 32 1382 61 1418 22 1445 36V155H-5Z"
             />
-          </div>
-          <div className="product-caption">
-            <span className="mono">
-              <span className="status-dot" />A REAL WORKSPACE. A WIDER VIEW.
-            </span>
-            <span>Actual app capture · {heroCapture.version} · Example data</span>
-          </div>
-          <div className="hero-corner-mark" aria-hidden="true">
-            01 — SYSTEM CLARITY
-          </div>
-        </div>
+          </defs>
+          <use href="#trace" fill="url(#trace-fill)" />
+          <use href="#trace" stroke="currentColor" strokeWidth="1.5" />
+          <path
+            d="M-5 117C135 44 260 164 404 118S596 89 710 117 899 66 1052 103 1250 117 1445 72"
+            stroke="var(--cpu)"
+            strokeWidth="1.5"
+          />
+          {[
+            [155, 68],
+            [495, 46],
+            [609, 30],
+            [1190, 57],
+            [1349, 32],
+          ].map(([cx, cy]) => (
+            <circle
+              key={cx}
+              cx={cx}
+              cy={cy}
+              r="4"
+              fill="var(--bg)"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+          ))}
+        </svg>
       </section>
-      <div className="signal-strip">
+      <nav className="signal-strip" aria-label="On this page">
         <div className="container">
-          <span className="signal-intro">
-            YOUR SYSTEM.
-            <br />
-            <strong>IN FOCUS.</strong>
-          </span>
-          <span>
+          <a href="#features">
             <Icon name="cpu" />
-            Process intelligence
-          </span>
-          <span>
+            Process insights
+          </a>
+          <a href="#screenshots">
             <Icon name="activity" />
-            Resource timelines
-          </span>
-          <span>
+            App gallery
+          </a>
+          <a href="#protection">
             <Icon name="shield" />
-            Background protection
-          </span>
-          <span>
+            App protection
+          </a>
+          <a href="#workflows">
             <Icon name="terminal" />
-            Native GUI + CLI
-          </span>
+            Command line
+          </a>
         </div>
-      </div>
+      </nav>
       <section className="section container" id="features">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">01 / UNDERSTAND YOUR MACHINE</span>
-            <h2>
-              Less guesswork.
-              <br />
-              More <span className="muted">understanding.</span>
-            </h2>
+            <span className="eyebrow">01 / FEATURES</span>
+            <h2>Find what’s slowing you down.</h2>
           </div>
-          <p>
-            From a busy processor to a runaway build,
-            <br className="desktop-break" /> go from “what’s happening?” to “I’ve got this.”
-          </p>
         </div>
         <div className="capabilities">
           {capabilities.map((cap, i) => (
@@ -283,42 +288,16 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="container release-spotlight" aria-labelledby="release-spotlight-title">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">WHAT’S NEW IN {release.version}</span>
-            <h2 id="release-spotlight-title">The latest, in focus.</h2>
-          </div>
-          <a className="text-link" href={releaseNotesHref}>
-            Read the {release.version} release notes <Icon name="arrow" size={14} />
-          </a>
-        </div>
-        <div className="toolbox-grid">
-          {highlights.map(({ icon, kind, title, text }, index) => (
-            <article key={`${kind}-${index}`}>
-              <Icon name={icon} size={24} />
-              <span className="eyebrow release-kind">{kind}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
       <section className="section workspace-section" id="screenshots">
         <div className="container">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">02 / MEET YOUR NEW WORKSPACE</span>
-              <h2>
-                Look closer.
-                <br />
-                <span className="muted">It’s all connected.</span>
-              </h2>
+              <span className="eyebrow">02 / WORKSPACE</span>
+              <h2>Explore RustWTM</h2>
             </div>
             <p>
-              One application. A view for every question.
-              <br />
-              Explore the real interface, screen by screen.
+              Browse {gallery.length} views from {release.version} with example data. Select an
+              image to zoom in.
             </p>
           </div>
           <Gallery screens={gallery} />
@@ -326,7 +305,7 @@ export default function Home() {
       </section>
       <section className="section container protection-section" id="protection">
         <div className="protection-copy">
-          <span className="eyebrow">03 / MONITOR FIRST. ACT WITH INTENT.</span>
+          <span className="eyebrow">03 / BACKGROUND GOVERNOR</span>
           <h2>
             Your work stays
             <br />
@@ -387,16 +366,30 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">04 / BEYOND THE PROCESS LIST</span>
-              <h2>
-                A proper toolkit.
-                <br />
-                <span className="muted">For the everyday, and the unexpected.</span>
-              </h2>
+              <span className="eyebrow">04 / SYSTEM TOOLS</span>
+              <h2>Beyond the process list.</h2>
             </div>
           </div>
           <div className="toolbox-grid">
             {[
+              {
+                icon: "cpu" as const,
+                title: "Choose which cores an app uses.",
+                text: "Reserve cores for one app or keep two workloads on separate cores while they run together.",
+                url: "docs/core-placement.md",
+              },
+              {
+                icon: "activity" as const,
+                title: "Keep a render running.",
+                text: "App power can keep the PC awake or switch power plans while a program runs. When it closes, RustWTM restores the previous plan.",
+                url: "docs/app-power.md",
+              },
+              {
+                icon: "settings" as const,
+                title: "Review before cleaning up.",
+                text: "Use System Toolkit to preview disk cleanup by category, review scheduled tasks and compare memory use before and after a cleanup.",
+                url: "docs/0.41.2-review.md",
+              },
               {
                 icon: "network" as const,
                 title: "Find the port. Meet the process.",
@@ -425,7 +418,7 @@ export default function Home() {
                 icon: "terminal" as const,
                 title: "At home in your terminal.",
                 text: "List, inspect and control processes from the CLI. Export JSON or connect an MCP client over standard input/output; control is an explicit opt-in.",
-                url: "README.md#cli",
+                url: "docs/usage.md#cli",
               },
               {
                 icon: "shield" as const,
@@ -448,7 +441,7 @@ export default function Home() {
       </section>
       <section className="section container workflow-section" id="workflows">
         <div>
-          <span className="eyebrow">05 / MADE FOR THE WAY YOU WORK</span>
+          <span className="eyebrow">05 / WORKFLOWS</span>
           <h2>
             Build. Play. Investigate.
             <br />
@@ -475,8 +468,8 @@ export default function Home() {
               <span className="mono">FOR TROUBLESHOOTING</span>
               <h3>Ask a more precise question.</h3>
               <p>
-                Inspect wait chains, loaded modules, usage history and diagnostic events. Understand
-                a hung app before choosing a manual action.
+                Inspect wait chains, loaded modules and recent events to understand why an app has
+                stopped responding.
               </p>
             </article>
           </div>
@@ -507,16 +500,35 @@ export default function Home() {
           </a>
         </div>
       </section>
+      <section className="container release-spotlight" aria-labelledby="release-spotlight-title">
+        <div>
+          <span className="eyebrow">WHAT’S NEW IN {release.version}</span>
+          <h2 id="release-spotlight-title">Release highlights</h2>
+          <a className="text-link" href={releaseNotesHref}>
+            Full release notes <Icon name="arrow" size={16} />
+          </a>
+        </div>
+        <div className="release-list">
+          {highlights.map(({ kind, title, text }, index) => (
+            <details key={index}>
+              <summary>
+                <span className="mono">{kind}</span>
+                <h3>{title}</h3>
+                <span className="faq-plus" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p>{text}</p>
+            </details>
+          ))}
+        </div>
+      </section>
       <section className="section download-section" id="download">
         <div className="container">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">06 / YOUR NEXT CLEARER MOMENT</span>
-              <h2>
-                Meet your machine.
-                <br />
-                <span className="accent-text">All over again.</span>
-              </h2>
+              <span className="eyebrow">06 / DOWNLOAD</span>
+              <h2>Get RustWTM for Windows</h2>
             </div>
             <div>
               <p>Free. Open source. Ready for Windows.</p>
@@ -528,9 +540,9 @@ export default function Home() {
           </div>
           <DownloadOptions />
           <div className="download-links">
-            <Link href="/download/">
+            <a href="/download/">
               Installation & first-run guide <Icon name="arrow" size={15} />
-            </Link>
+            </a>
             <a href={release.url}>
               Release notes <Icon name="external" size={13} />
             </a>
@@ -546,12 +558,8 @@ export default function Home() {
       </section>
       <section className="section container faq-section" id="faq">
         <div>
-          <span className="eyebrow">A FEW GOOD QUESTIONS</span>
-          <h2>
-            Before you
-            <br />
-            <span className="muted">take control.</span>
-          </h2>
+          <span className="eyebrow">07 / FAQ</span>
+          <h2>Common questions</h2>
           <p>Curious about something else?</p>
           <a className="text-link" href={links.issues}>
             Talk with us on GitHub <Icon name="arrow" size={16} />

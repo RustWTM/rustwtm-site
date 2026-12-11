@@ -18,14 +18,9 @@ export default function Changelog() {
           <span>/</span>
           <span>Changelog</span>
         </div>
-        <h1>
-          Always moving.
-          <br />
-          <span className="accent-text">Every change, in view.</span>
-        </h1>
+        <h1>Release notes</h1>
         <p>
-          Release notes from the official repository. Published releases and work in progress,
-          clearly separated.
+          See what changed in <strong>{release.version}</strong> and browse earlier releases.
         </p>
         <div className="download-links">
           <a href={download} className="text-link">

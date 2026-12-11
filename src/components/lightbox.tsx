@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Icon } from "./icons";
 export function ScreenshotLightbox({
   src,
@@ -14,6 +14,7 @@ export function ScreenshotLightbox({
   width?: number;
   height?: number;
 }) {
+  const [zoomed, setZoomed] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   return (
@@ -21,7 +22,10 @@ export function ScreenshotLightbox({
       <button
         ref={trigger}
         className="screenshot-button"
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => {
+          setZoomed(window.matchMedia("(max-width: 959px)").matches);
+          dialog.current?.showModal();
+        }}
         aria-label={`Enlarge ${alt}`}
       >
         <img
@@ -34,13 +38,16 @@ export function ScreenshotLightbox({
         />
         <span className="screenshot-enlarge">
           <Icon name="expand" size={16} />
-          <span>Explore full size</span>
+          <span>Enlarge</span>
         </span>
       </button>
       <dialog
         className="lightbox"
         ref={dialog}
-        onClose={() => trigger.current?.focus()}
+        onClose={() => {
+          setZoomed(false);
+          trigger.current?.focus({ preventScroll: true });
+        }}
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current?.close();
         }}
@@ -48,6 +55,9 @@ export function ScreenshotLightbox({
       >
         <div className="lightbox-toolbar">
           <span>{alt}</span>
+          <button className="zoom-toggle" onClick={() => setZoomed(!zoomed)}>
+            {zoomed ? "Fit to view" : "Actual size"}
+          </button>
           <button
             className="icon-button"
             aria-label="Close screenshot"
@@ -58,14 +68,14 @@ export function ScreenshotLightbox({
           </button>
         </div>
         <div
-          className="lightbox-image"
+          className={zoomed ? "lightbox-image zoomed" : "lightbox-image"}
           tabIndex={0}
           role="region"
-          aria-label="Full-size screenshot. Scroll to inspect."
+          aria-label="Screenshot preview"
         >
-          <img src={src} width="1440" height="1000" alt={alt} />
+          <img src={src} width={width} height={height} alt={alt} />
         </div>
-        <p>Actual RustWTM capture · Illustrative sample data · Scroll to inspect · Esc to close</p>
+        <p>Actual RustWTM capture · Illustrative sample data{zoomed && " · Scroll to inspect"}</p>
       </dialog>
     </>
   );

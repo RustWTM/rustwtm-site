@@ -23,20 +23,20 @@ export function Footer() {
           </div>
           <div>
             <h2>Product</h2>
-            <Link href="/#features">Features</Link>
-            <Link href="/#screenshots">The workspace</Link>
-            <Link href="/download/">Download for Windows</Link>
-            <Link href="/changelog/">Changelog</Link>
+            <a href="/#features">Features</a>
+            <a href="/#screenshots">Screenshots</a>
+            <a href="/download/">Download for Windows</a>
+            <a href="/changelog/">Changelog</a>
             <a href={links.releases}>
               Releases <Icon name="external" size={12} />
             </a>
           </div>
           <div>
             <h2>Resources</h2>
-            <Link href="/docs/">Documentation</Link>
-            <Link href="/docs/#first-run">Getting started</Link>
-            <Link href="/brand/">Brand assets</Link>
-            <Link href="/privacy/">Privacy & security</Link>
+            <a href="/docs/">Documentation</a>
+            <a href="/docs/#first-run">Getting started</a>
+            <a href="/brand/">Brand assets</a>
+            <a href="/privacy/">Privacy & security</a>
           </div>
           <div>
             <h2>Open source</h2>

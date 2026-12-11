@@ -10,6 +10,16 @@ export const metadata = pageMetadata(
 );
 const guides = [
   {
+    title: "Core placement",
+    text: "Choose cores for an app, separate competing workloads or reserve cores for one program.",
+    path: "docs/core-placement.md",
+  },
+  {
+    title: "App power",
+    text: "Keep the PC awake during a long task or use a different power plan while an app runs.",
+    path: "docs/app-power.md",
+  },
+  {
     title: "Device health & incident replay",
     text: "Per-device charts, NVMe health, resource history and the limits of hardware readings.",
     path: "docs/product-expansion.md",
@@ -80,13 +90,9 @@ export default function Docs() {
           <span>Documentation</span>
         </div>
         <h1>
-          Get your bearings.
-          <br />
-          <span className="muted">Then go deeper.</span>
+          RustWTM <span className="accent-text">guides</span>
         </h1>
-        <p>
-          A practical starting point, with direct links to the maintained product documentation.
-        </p>
+        <p>Set up the app, configure protection rules and explore the command line.</p>
       </div>
       <div className="docs-layout">
         <nav className="docs-nav" aria-label="Documentation contents">
@@ -109,9 +115,9 @@ export default function Docs() {
                   Use the x64 installer on Windows 10 1809+ or Windows 11. The installer includes
                   the background service. Prefer no installation? Choose the portable ZIP.
                 </p>
-                <Link href="/download/">
+                <a href="/download/">
                   Choose a download <Icon name="arrow" size={14} />
-                </Link>
+                </a>
               </article>
               <article>
                 <h3>Review your quick setup.</h3>
@@ -177,7 +183,7 @@ export default function Docs() {
             </a>
           </section>
           <section id="workspace">
-            <h2>Go where the question leads.</h2>
+            <h2>Workspace guides</h2>
             <div className="doc-grid">
               {guides.map((guide) => (
                 <a key={guide.path} className="doc-link" href={docs(guide.path)}>
@@ -192,7 +198,7 @@ export default function Docs() {
             </div>
           </section>
           <section id="cli">
-            <h2>Another way into the same system.</h2>
+            <h2>Command line & MCP</h2>
             <p>
               The <code>wtm</code> command-line tool exposes process inspection, JSON output and
               explicit controls. These first commands are read-only:
@@ -221,7 +227,7 @@ export default function Docs() {
                 '{\n  "mcpServers": {\n    "rustwtm": {\n      "command": "C:\\\\Program Files\\\\RustWTM\\\\wtm.exe",\n      "args": ["mcp"]\n    }\n  }\n}'
               }
             />
-            <a className="text-link" href={docs("README.md#cli")}>
+            <a className="text-link" href={docs("docs/usage.md#cli")}>
               All CLI commands & MCP tools <Icon name="external" size={13} />
             </a>
           </section>
@@ -242,9 +248,9 @@ export default function Docs() {
               <a href={links.security}>
                 Security model <Icon name="external" size={13} />
               </a>
-              <Link href="/privacy/">
+              <a href="/privacy/">
                 Privacy & data handling <Icon name="arrow" size={14} />
-              </Link>
+              </a>
             </div>
           </section>
           <section id="contribute">

@@ -69,7 +69,7 @@ export function SiteShell({
     const outside = (event: PointerEvent) => {
       if (!header.current?.contains(event.target as Node)) setMenu(false);
     };
-    const desktop = matchMedia("(min-width: 600px)");
+    const desktop = matchMedia("(min-width: 768px)");
     const resize = () => {
       if (desktop.matches) setMenu(false);
     };
@@ -141,9 +141,14 @@ export function SiteShell({
             </span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
-            <Link href="/#features">Features</Link>
-            <Link href="/#screenshots">The workspace</Link>
-            <Link href="/docs/">Documentation</Link>
+            <a href="/#features">Features</a>
+            <a href="/#screenshots">Screenshots</a>
+            <a href="/docs/" aria-current={pathname === "/docs/" ? "page" : undefined}>
+              Documentation
+            </a>
+            <a href="/changelog/" aria-current={pathname === "/changelog/" ? "page" : undefined}>
+              Changelog
+            </a>
           </nav>
           <div className="header-actions">
             <div className="theme-wrap">
@@ -222,9 +227,9 @@ export function SiteShell({
               <span>GitHub</span>
               <Icon name="external" size={12} />
             </a>
-            <Link href="/download/" className="button button-small header-download">
+            <a href="/download/" className="button button-small header-download">
               Download <Icon name="download" size={16} />
-            </Link>
+            </a>
             <button
               ref={menuButton}
               className="icon-button mobile-menu-button"
@@ -248,15 +253,15 @@ export function SiteShell({
           >
             {[
               ["/#features", "Features"],
-              ["/#screenshots", "The workspace"],
+              ["/#screenshots", "Screenshots"],
               ["/docs/", "Documentation"],
               ["/changelog/", "Changelog"],
               ["/download/", "Download"],
             ].map(([url, label]) => (
-              <Link key={url} href={url} onClick={() => setMenu(false)}>
+              <a key={url} href={url} onClick={() => setMenu(false)}>
                 {label}
                 <Icon name="arrow" size={17} />
-              </Link>
+              </a>
             ))}
           </nav>
         )}

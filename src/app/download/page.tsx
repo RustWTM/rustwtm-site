@@ -27,13 +27,11 @@ export default function Download() {
           <span>Download</span>
         </div>
         <h1>
-          Your PC.
-          <br />
-          <span className="accent-text">A fresh perspective.</span>
+          Download <span className="accent-text">RustWTM</span>
         </h1>
         <p>
-          Choose how you get started. Both packages include the native desktop app, command-line
-          tools and service binaries.
+          Choose the installer for the background service or extract the portable ZIP. Both include
+          the Visual C++ runtime.
         </p>
         <div className="release-detail mono">
           <span className="status-dot" />
@@ -61,10 +59,7 @@ export default function Download() {
       <div className="subpage-content">
         <section id="installation">
           <span className="eyebrow">01 / GET INSTALLED</span>
-          <h2>
-            A familiar setup.
-            <br />A deliberate first run.
-          </h2>
+          <h2>Installation and first run</h2>
           <div className="steps">
             <article>
               <h3>Download and install.</h3>
@@ -92,9 +87,9 @@ export default function Download() {
                 enforcing. Check exemptions, foreground protection and app budgets for your
                 workloads.
               </p>
-              <Link href="/docs/#protection">
+              <a href="/docs/#protection">
                 Understand the working modes <Icon name="arrow" size={14} />
-              </Link>
+              </a>
             </article>
           </div>
           <p className="important-note">
@@ -147,6 +142,12 @@ export default function Download() {
               <tr>
                 <th scope="row">Architecture</th>
                 <td>x64 (64-bit). No native ARM64 or 32-bit release package.</td>
+              </tr>
+              <tr>
+                <th scope="row">Visual C++</th>
+                <td>
+                  The runtime is bundled. No separate Redistributable installation is required.
+                </td>
               </tr>
               <tr>
                 <th scope="row">Permissions</th>
@@ -211,7 +212,7 @@ export default function Download() {
             <a href={release.url}>
               Read {release.version} release notes <Icon name="external" size={13} />
             </a>
-            <a href={docs("README.md#install")}>
+            <a href={docs("docs/installation.md")}>
               Full installation reference <Icon name="external" size={13} />
             </a>
           </div>

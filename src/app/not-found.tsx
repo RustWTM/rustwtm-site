@@ -15,9 +15,9 @@ export default function NotFound() {
         <Link className="button" href="/">
           Back to the overview <Icon name="arrow" size={17} />
         </Link>
-        <Link className="button button-secondary" href="/docs/">
+        <a className="button button-secondary" href="/docs/">
           Open documentation
-        </Link>
+        </a>
       </div>
     </main>
   );

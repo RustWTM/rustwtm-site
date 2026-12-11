@@ -23,6 +23,20 @@ test("download checksums stay paired with the installer and portable archive whe
   }
 });
 
+test("the homepage previews and both gallery controls follow the stable release", async () => {
+  const { presentation, version } = JSON.parse(await readFile("src/data/release.json", "utf8"));
+  const html = await readFile(path.join(output, "index.html"), "utf8");
+  const hero = presentation.captures.find((capture) => capture.id === presentation.hero);
+  const preview = html.match(/<div class="hero-product"[\s\S]*?<img [^>]+>/)?.[0];
+  assert.ok(preview?.includes(`src="${hero.file}"`), "initial preview uses the release hero");
+  assert.ok(html.includes(`href="/changelog/#${version.replaceAll(".", "-")}"`));
+
+  const tabs = [...html.matchAll(/role="tab" id="tab-([^"]+)"/g)].map((match) => match[1]);
+  const picker = html.match(/<select [^>]*aria-label="Choose a workspace"[\s\S]*?<\/select>/)?.[0];
+  assert.deepEqual(tabs.toSorted(), presentation.captures.map(({ id }) => id).sort());
+  assert.equal(picker?.match(/<option /g)?.length, tabs.length);
+});
+
 test("every gallery view has a versioned capture and matching exported image dimensions", async () => {
   const release = JSON.parse(await readFile("src/data/release.json", "utf8"));
   const manifest = release.presentation;
