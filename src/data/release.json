@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "c6090e866f473017587ab0855f3515fd120322ae",
+    "sha": "363cdd7fb6b4218e940441cf708e27b3a8e4c245",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Added\n\n- **Catppuccin Frappé theme**: Settings > Appearance and the first-run\n  setup offer a fifth theme, Catppuccin Frappé, with the palette's blue-grey\n  surfaces and text (#24). The page sits on Mantle, cards and menus on Base,\n  and controls on the Surface shades. The chosen accent color still marks\n  selection, focus and links. Text, weak text, links and small text in a\n  resource or state color keep 4.5:1 contrast on its cards and rows. Chart\n  and status colors keep their Dark hues for now.\n\n### Fixed\n\n- **Containers with no ports no longer hide the whole list**: the Containers\n  page reported \"Docker is unavailable\" with \"Invalid Docker container list\"\n  when the Engine sent `\"Ports\": null` for a container, as it does for a\n  Compose service whose image exposes no ports (#27). Empty fields sent as\n  `null` now read as empty, and a container the Engine describes in a shape\n  RustWTM does not expect is left out instead of rejecting every container."
+    "unreleased": "## v0.42.2 — In development\n\n[Release scope and validation](docs/0.42.2-review.md)\n\n### Added\n\n- **Catppuccin Frappé theme**: Settings > Appearance and the first-run\n  setup offer a fifth theme, Catppuccin Frappé, with the palette's blue-grey\n  surfaces and text (#24). The page sits on Mantle, cards and menus on Base,\n  and controls on the Surface shades. The chosen accent color still marks\n  selection, focus and links. Text, weak text, links and small text in a\n  resource or state color keep 4.5:1 contrast on its cards and rows. Chart\n  and status colors keep their Dark hues for now.\n\n### Fixed\n\n- **Containers with no ports no longer hide the whole list**: the Containers\n  page reported \"Docker is unavailable\" with \"Invalid Docker container list\"\n  when the Engine sent `\"Ports\": null` for a container, as it does for a\n  Compose service whose image exposes no ports (#27). Empty fields sent as\n  `null` now read as empty, and a container the Engine describes in a shape\n  RustWTM does not expect is left out instead of rejecting every container."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-18T14:00:16.422Z",
-  "contentHash": "e0e98663148cda2dfacdc0187a0176ba9961cd937e72cbda98aacc8e5cbd29f5"
+  "checkedAt": "2026-12-18T14:35:03.819Z",
+  "contentHash": "1ec39bfdd1abd23347f25153020370b3fa68837aa18d4831a509f01dbec389e2"
 }
