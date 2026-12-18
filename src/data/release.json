@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "051a905a8f664807eef163debbeae19a5f65f7cc",
+    "sha": "2e706e64131f39dbcdd9ac5e788d46149d29e090",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Added\n\n- **Catppuccin Frappé theme**: Settings > Appearance and the first-run\n  setup offer a fifth theme, Catppuccin Frappé, with the palette's blue-grey\n  surfaces and text (#24). The page sits on Mantle, cards and menus on Base,\n  and controls on the Surface shades. The chosen accent color still marks\n  selection, focus and links. Text, weak text, links and small text in a\n  resource or state color keep 4.5:1 contrast on its cards and rows. Chart\n  and status colors keep their Dark hues for now."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-18T01:57:00.331Z",
-  "contentHash": "63deea2118704feb921dfe2414fd4d226a420bd421f4bcd5e2775813f4f1392f"
+  "checkedAt": "2026-12-18T11:31:52.792Z",
+  "contentHash": "ed0e39ca675a020f87e794e1249947de5dedac9ff9e49d1fa9c874c7ec8af462"
 }
