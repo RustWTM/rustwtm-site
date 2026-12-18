@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "0525cfee77a619504332f11d1160294b3b8a756c",
+    "sha": "051a905a8f664807eef163debbeae19a5f65f7cc",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Fixed\n\n- **Efficiency mode state on Windows 10**: The state of a process's EcoQoS\n  could not be read there, because the documented query arrived in Windows 11\n  and Windows 10 rejects the class as an invalid parameter. The native\n  `ProcessPowerThrottlingState` query answers the same structure on Windows 10,\n  so `wtm info` and the Efficiency mode column report the real state there too.\n  Where neither call can answer, the previous error and the previous `n/a`\n  display stay.\n- **Task Manager replacement while running as administrator**: Ctrl+Shift+Esc\n  starts a medium-integrity copy, and Windows blocks that copy from showing or\n  focusing the window of the copy running as administrator (UIPI), so the\n  hotkey silently did nothing. The copy now hands the wake request to the\n  administrator launch task, whose elevated copy raises the window. A copy\n  the task itself started does not ask it again, so a task that gives no\n  administrator rights cannot start copies in a loop. With the\n  administrator preference off, the direct wake is unchanged."
+    "unreleased": "## v0.42.1 — In development\n\n[Release scope and validation](docs/0.42.1-review.md)\n\n### Fixed\n\n- **Efficiency mode state on Windows 10**: The state of a process's EcoQoS\n  could not be read there, because the documented query arrived in Windows 11\n  and Windows 10 rejects the class as an invalid parameter. The native\n  `ProcessPowerThrottlingState` query answers the same structure on Windows 10,\n  so `wtm info` and the Efficiency mode column report the real state there too.\n  Where neither call can answer, the previous error and the previous `n/a`\n  display stay (#10).\n- **Task Manager replacement while running as administrator**: Ctrl+Shift+Esc\n  starts a medium-integrity copy, and Windows blocks that copy from showing or\n  focusing the window of the copy running as administrator (UIPI), so the\n  hotkey silently did nothing. The copy now hands the wake request to the\n  administrator launch task, whose elevated copy raises the window. A copy\n  the task itself started does not ask it again, so a task that gives no\n  administrator rights cannot start copies in a loop. With the\n  administrator preference off, the direct wake is unchanged (#9)."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-17T21:09:42.729Z",
-  "contentHash": "dc77c23d367d37ec784d36ad3dc7b555073541d0b9fb4a83fced96c4ddec29e8"
+  "checkedAt": "2026-12-18T01:11:23.855Z",
+  "contentHash": "4c7fdf68454d9cbabddbd019768f042765c1548f98748f10ab20cc839f0740f2"
 }
