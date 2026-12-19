@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "c5493b037094e43980cc3616bbe8ad73af34a8e1",
+    "sha": "9e42e00062fe696d0c6c5073a12f43eac4fd0d8d",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Changed\n\n- **Catppuccin Frappé charts and states**: in the Frappé theme, charts,\n  gauges, resource names and status colors use the palette's own hues (CPU\n  Blue, memory Mauve, GPU Green, receive Teal, send Peach, disk read\n  Sapphire and write Maroon; Green, Yellow and Red for good, warning and\n  error) instead of the Dark ones (#24). Small text keeps the palette's exact\n  color where it is readable as it is, and is lifted toward white only where\n  it would fall short of 4.5:1. The other themes keep their colors.\n\n### Fixed\n\n- **Core placement hold**: an app that ran for less than its `hold_secs`\n  and then exited could still start a `[[separate]]` split, or keep other\n  apps off `[[reserve_cores]]` cores, while it was gone; the time after it\n  left was counted as running. Only time it actually ran counts now.\n- **Core placement shares**: with four or more separated apps, a heavier\n  weight could get fewer cores than a lighter one when rounding overshot\n  (5 cores for weights 7, 6, 1, 1 gave 1, 2, 1, 1). The core is now taken\n  back from the member furthest above its exact share."
+    "unreleased": "## v0.42.3 — In development\n\n[Release scope and validation](docs/0.42.3-review.md)\n\n### Changed\n\n- **Catppuccin Frappé charts and states**: in the Frappé theme, charts,\n  gauges, resource names and status colors use the palette's own hues (CPU\n  Blue, memory Mauve, GPU Green, receive Teal, send Peach, disk read\n  Sapphire and write Maroon; Green, Yellow and Red for good, warning and\n  error) instead of the Dark ones (#24). Small text keeps the palette's exact\n  color where it is readable as it is, and is lifted toward white only where\n  it would fall short of 4.5:1. The other themes keep their colors.\n\n### Fixed\n\n- **Core placement hold**: an app that ran for less than its `hold_secs`\n  and then exited could still start a `[[separate]]` split, or keep other\n  apps off `[[reserve_cores]]` cores, while it was gone; the time after it\n  left was counted as running. Only time it actually ran counts now.\n- **Core placement shares**: with four or more separated apps, a heavier\n  weight could get fewer cores than a lighter one when rounding overshot\n  (5 cores for weights 7, 6, 1, 1 gave 1, 2, 1, 1). The core is now taken\n  back from the member furthest above its exact share.\n- **App limits after a failed job**: when the job for a `[[limits]]` budget\n  could not be created, the processes already running were never tried\n  again and ran without the limit until they exited. They are tried again\n  every tick now, with one warning until it works. A process that cannot\n  be added for another reason is counted as outside the budget, as\n  sandboxed ones are, instead of looking like it is held to it."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-19T14:16:04.200Z",
-  "contentHash": "194fbb438c6903e6d4043adbac73d01c4579effff73ad0261dabc6971e853200"
+  "checkedAt": "2026-12-19T15:06:22.567Z",
+  "contentHash": "19818a92584d96e8bb122d562441602eea329350d3f063b9d471dd180d8617d5"
 }
