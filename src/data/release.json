@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "363cdd7fb6b4218e940441cf708e27b3a8e4c245",
+    "sha": "cd7583c31810881ce5cccff371997f37f0391222",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Changed\n\n- **Catppuccin Frappé charts and states**: in the Frappé theme, charts,\n  gauges, resource names and status colors use the palette's own hues (CPU\n  Blue, memory Mauve, GPU Green, receive Teal, send Peach, disk read\n  Sapphire and write Maroon; Green, Yellow and Red for good, warning and\n  error) instead of the Dark ones (#24). The other themes keep their colors.\n\n### Fixed\n\n- **Core placement hold**: an app that ran for less than its `hold_secs`\n  and then exited could still start a `[[separate]]` split, or keep other\n  apps off `[[reserve_cores]]` cores, while it was gone; the time after it\n  left was counted as running. Only time it actually ran counts now.\n- **Core placement shares**: with four or more separated apps, a heavier\n  weight could get fewer cores than a lighter one when rounding overshot\n  (5 cores for weights 7, 6, 1, 1 gave 1, 2, 1, 1). The core is now taken\n  back from the member furthest above its exact share."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-18T15:22:42.215Z",
-  "contentHash": "30ace59b64d5947574167f3c1b4d4426733de1de3671791ea5e4f92c5140e931"
+  "checkedAt": "2026-12-19T09:12:50.092Z",
+  "contentHash": "c75849e5e234c1388979988ef98c22cef31b3127fbfd6263babf05db2ae8eb3e"
 }
