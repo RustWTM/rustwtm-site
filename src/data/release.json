@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "cd7583c31810881ce5cccff371997f37f0391222",
+    "sha": "c5493b037094e43980cc3616bbe8ad73af34a8e1",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Changed\n\n- **Catppuccin Frappé charts and states**: in the Frappé theme, charts,\n  gauges, resource names and status colors use the palette's own hues (CPU\n  Blue, memory Mauve, GPU Green, receive Teal, send Peach, disk read\n  Sapphire and write Maroon; Green, Yellow and Red for good, warning and\n  error) instead of the Dark ones (#24). The other themes keep their colors.\n\n### Fixed\n\n- **Core placement hold**: an app that ran for less than its `hold_secs`\n  and then exited could still start a `[[separate]]` split, or keep other\n  apps off `[[reserve_cores]]` cores, while it was gone; the time after it\n  left was counted as running. Only time it actually ran counts now.\n- **Core placement shares**: with four or more separated apps, a heavier\n  weight could get fewer cores than a lighter one when rounding overshot\n  (5 cores for weights 7, 6, 1, 1 gave 1, 2, 1, 1). The core is now taken\n  back from the member furthest above its exact share."
+    "unreleased": "### Changed\n\n- **Catppuccin Frappé charts and states**: in the Frappé theme, charts,\n  gauges, resource names and status colors use the palette's own hues (CPU\n  Blue, memory Mauve, GPU Green, receive Teal, send Peach, disk read\n  Sapphire and write Maroon; Green, Yellow and Red for good, warning and\n  error) instead of the Dark ones (#24). Small text keeps the palette's exact\n  color where it is readable as it is, and is lifted toward white only where\n  it would fall short of 4.5:1. The other themes keep their colors.\n\n### Fixed\n\n- **Core placement hold**: an app that ran for less than its `hold_secs`\n  and then exited could still start a `[[separate]]` split, or keep other\n  apps off `[[reserve_cores]]` cores, while it was gone; the time after it\n  left was counted as running. Only time it actually ran counts now.\n- **Core placement shares**: with four or more separated apps, a heavier\n  weight could get fewer cores than a lighter one when rounding overshot\n  (5 cores for weights 7, 6, 1, 1 gave 1, 2, 1, 1). The core is now taken\n  back from the member furthest above its exact share."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-19T09:12:50.092Z",
-  "contentHash": "c75849e5e234c1388979988ef98c22cef31b3127fbfd6263babf05db2ae8eb3e"
+  "checkedAt": "2026-12-19T14:16:04.200Z",
+  "contentHash": "194fbb438c6903e6d4043adbac73d01c4579effff73ad0261dabc6971e853200"
 }
