@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "9e42e00062fe696d0c6c5073a12f43eac4fd0d8d",
+    "sha": "3e087aca668027f5b6b24bb5c60ffe6face8dd8d",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Added\n\n- **Run without a tray icon**: Settings → This window → *Show the tray icon*\n  turns the notification-area icon off (#28). Closing the window still keeps\n  RustWTM running when *Keep running in the tray* is on, and so does a start\n  at sign-in; starting RustWTM again or the global shortcut shows the window.\n  The number icons go with it. The same page now has the *Notifications*\n  switch and an *Exit* button, which were only in the tray menu. If Windows\n  refuses an icon that is turned on, closing still quits as before, so the\n  window cannot be lost."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-19T16:59:39.187Z",
-  "contentHash": "1b4408bb32f8ac7d43f02b3d1144d6179fe7c527438d5ba32a0a737f7647927b"
+  "checkedAt": "2026-12-19T22:21:53.531Z",
+  "contentHash": "9ebcabc403294c8acd79ba6a432d0edd9aa1c2c6d27b707503f689917969c619"
 }
