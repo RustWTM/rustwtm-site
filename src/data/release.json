@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "a7a7925084704f39474ab85dd6ab1cf23837ac94",
+    "sha": "7155fb87a02a90171a78f2d703aaba73ff7ffb20",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Fixed\n\n- **Rule actions that failed**: a rule acts once per process, so a setting\n  Windows refused at that moment (a priority, efficiency mode, a cap) stayed\n  unapplied for as long as the process ran, while the rule counted as done.\n  Settings that an automatic source (rules, the governor, insights, game\n  mode) still asks for are now tried again on the following ticks, with the\n  gap doubling up to 64 ticks while they keep failing; a later success is\n  logged. A limit set by hand that failed is reported and dropped, so it\n  does not take effect later."
+    "unreleased": "### Fixed\n\n- **Rule actions that failed**: a rule acts once per process, so a setting\n  Windows refused at that moment (a priority, efficiency mode, a cap) stayed\n  unapplied for as long as the process ran, while the rule counted as done.\n  Settings that an automatic source (rules, the governor, insights, game\n  mode) still asks for are now tried again on the following ticks, with the\n  gap doubling up to 64 ticks while they keep failing; a later success is\n  logged. A limit set by hand that failed is reported and dropped, so it\n  does not take effect later.\n- **Ending stuck swarms after a clock correction**: when the clock was\n  slow as the service started (before time sync) and was corrected later,\n  copies started afterwards never counted as running long enough, so\n  `[swarm] end_after_mins` ended nothing until the service restarted. Ages\n  now follow each process from when RustWTM first saw it; setting the clock\n  forward still cannot make copies look old enough to end."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-20T17:41:48.136Z",
-  "contentHash": "bc670cfed6e1d4d3fe22d1d137623524a1f85c956596a0b49cc8defb6fbb2676"
+  "checkedAt": "2026-12-20T18:10:30.403Z",
+  "contentHash": "e14a58a19eb236b29f4d734f5c3619106dcb8a8eedfb0112293c7c7a3143d254"
 }
