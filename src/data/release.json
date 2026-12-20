@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "004a3596244de72cc6e884188202da8ac53b8e51",
+    "sha": "a7a7925084704f39474ab85dd6ab1cf23837ac94",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Fixed\n\n- **Rule actions that failed**: a rule acts once per process, so a setting\n  Windows refused at that moment (a priority, efficiency mode, a cap) stayed\n  unapplied for as long as the process ran, while the rule counted as done.\n  Settings that an automatic source (rules, the governor, insights, game\n  mode) still asks for are now tried again on the following ticks, with the\n  gap doubling up to 64 ticks while they keep failing; a later success is\n  logged. A limit set by hand that failed is reported and dropped, so it\n  does not take effect later."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-20T11:22:24.403Z",
-  "contentHash": "6493d853af402c3de76cb7ec5e3feb53aac32aacd8bfd39f5598fe02dffcbfd0"
+  "checkedAt": "2026-12-20T17:41:48.136Z",
+  "contentHash": "bc670cfed6e1d4d3fe22d1d137623524a1f85c956596a0b49cc8defb6fbb2676"
 }
