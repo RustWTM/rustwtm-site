@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "7155fb87a02a90171a78f2d703aaba73ff7ffb20",
+    "sha": "8f8a512bd2790d8d0732268ab87375e69610a16e",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Fixed\n\n- **Rule actions that failed**: a rule acts once per process, so a setting\n  Windows refused at that moment (a priority, efficiency mode, a cap) stayed\n  unapplied for as long as the process ran, while the rule counted as done.\n  Settings that an automatic source (rules, the governor, insights, game\n  mode) still asks for are now tried again on the following ticks, with the\n  gap doubling up to 64 ticks while they keep failing; a later success is\n  logged. A limit set by hand that failed is reported and dropped, so it\n  does not take effect later.\n- **Ending stuck swarms after a clock correction**: when the clock was\n  slow as the service started (before time sync) and was corrected later,\n  copies started afterwards never counted as running long enough, so\n  `[swarm] end_after_mins` ended nothing until the service restarted. Ages\n  now follow each process from when RustWTM first saw it; setting the clock\n  forward still cannot make copies look old enough to end."
+    "unreleased": "## v0.42.5 — In development\n\n[Release scope and validation](docs/0.42.5-review.md)\n\n### Fixed\n\n- **Rule actions that failed**: a rule acts once per process, so a setting\n  Windows refused at that moment (a priority, efficiency mode, a cap) stayed\n  unapplied for as long as the process ran, while the rule counted as done.\n  Settings that an automatic source (rules, the governor, insights, game\n  mode) still asks for are now tried again on the following ticks, with the\n  gap doubling up to 64 ticks while they keep failing; a later success is\n  logged. A limit set by hand that failed is reported and dropped, so it\n  does not take effect later.\n- **Ending stuck swarms after a clock correction**: when the clock was\n  slow as the service started (before time sync) and was corrected later,\n  copies started afterwards never counted as running long enough, so\n  `[swarm] end_after_mins` ended nothing until the service restarted. Ages\n  now follow each process from when RustWTM first saw it; setting the clock\n  forward still cannot make copies look old enough to end."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-20T18:10:30.403Z",
-  "contentHash": "e14a58a19eb236b29f4d734f5c3619106dcb8a8eedfb0112293c7c7a3143d254"
+  "checkedAt": "2026-12-20T19:54:05.406Z",
+  "contentHash": "414cda87fcb0b394327df00cb993f3634e6b5b0560bf10e3ff2c5a56efa64835"
 }
