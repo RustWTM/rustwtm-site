@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "b1ff83c1ebc203a17d4c189a4edd46f73681ecb1",
+    "sha": "45699e5be2268398740e67c47df5811504fd78d6",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Added\n\n- **Live map**: a new page shows your running apps as orbs around the\n  processor. Size is memory; closer, warmer and faster means more CPU; dashes\n  are disk and I/O, and dots are network traffic. Point at an app for its\n  numbers, or click it to find it in the process list. The page moves only\n  while it is open, has a Pause button, and stands still for outdated data.\n\n### Changed\n\n- **Motion and light**: opened pages rise into place, the sidebar highlight\n  slides to the page you choose, Overview gauges glide to each new reading and\n  the newest point of its charts beats once. Charts and gauges have a soft\n  glow, and Overview cards light up under the pointer. Numbers are never\n  animated: what you read is what was measured.\n- Interface motion also stops when \"Animation effects\" is off in Windows, as\n  with \"Reduce interface animation\" in Settings > Appearance.\n- **Lighter in the background**: CPU speed and scheduler counters are read only\n  while the CPU page is open. On a PC with 1,000 processes this took about\n  33 ms of every second.\n- Program signatures are checked only while the process list is open. Checking\n  a large program takes a second of processor time, and 0.43.0 did so for\n  every process it started. A program that keeps starting now rests for 100\n  times as long as its last check took, at most two minutes. Until the next\n  check the list says \"Not checked yet\", or keeps the last warning."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-23T01:14:46.339Z",
-  "contentHash": "e2932ee7b1ee05bf1b92bd3cce7eab23a03728449b5721acb6bc8f7e562462f5"
+  "checkedAt": "2026-12-23T18:13:30.316Z",
+  "contentHash": "867d1af509bdffac62573eff26840e12aae8ad24cda27b488d9490d18b8df4a3"
 }
