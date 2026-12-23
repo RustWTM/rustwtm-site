@@ -187,9 +187,9 @@
     }
   ],
   "changelog": {
-    "sha": "8f8a512bd2790d8d0732268ab87375e69610a16e",
+    "sha": "feed50fd2b08a476a8efff9a34e60fecbe03cbda",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.43.0 — In development\n\n[Release scope and validation](docs/0.43.0-review.md)\n\n### Added\n\n- **Desktop monitor**: Settings > This window can show a small window with\n  live CPU, memory, GPU, disk and network readings that stays open while\n  RustWTM is in the tray. Choose the readings, a column or one row, and\n  whether it stays above other windows; drag it anywhere, and double-click it\n  to open RustWTM. Off by default.\n- **Several processes at once**: in the process list, Ctrl+click adds a row\n  to the selection or takes it out, Shift+click or Shift with the arrow keys\n  selects a range, and Ctrl+A selects every listed process. Right-click the\n  selection to end, suspend or resume all of it, or change its priority or\n  efficiency mode. Delete always asks first when several are selected.\n- **Marks beside program names**: the process list marks 32-bit programs,\n  programs without a digital signature or with one this PC does not trust,\n  and programs whose file was changed after it was signed. Signatures are\n  checked on this PC at low priority, without going online. Store apps, and\n  files whose signature cannot be told, get no mark. The marks inform; they\n  do not protect against malware. Settings > Process workspace turns them\n  off.\n\n### Changed\n\n- **Recorded incidents show the time**: the graph's time axis shows the local\n  date and time instead of the seconds since the first recorded moment.\n- **README**: short clips of the main features, a comparison with Windows Task\n  Manager, and Turkish and Simplified Chinese versions. Release screenshots of\n  Overview, Processes and Performance show a lifelike, made-up PC.\n\n### Fixed\n\n- **Programs whose folder leads to another computer**: reading a running\n  program's icon and version opened its path as it was. A folder replaced by\n  a link to another computer after the start would have sent that computer\n  this account's sign-in. Links are now looked at first, and such a file is\n  not opened. Programs on a network or removable drive keep their icon and\n  version when your own account runs them; another account's show a plain\n  icon."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -621,6 +621,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-20T20:34:52.530Z",
-  "contentHash": "54e613bfb21a55cb00b834c32feb2633080fcd75d52f0f1c529b1f85f948865f"
+  "checkedAt": "2026-12-23T00:14:27.573Z",
+  "contentHash": "d01e97d5a3a4132c68e21a72740b30932e996853d8cae86a7f58b38fdde28637"
 }
