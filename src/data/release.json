@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "f47a5e94c6036d0e668b8eef3eb104051b10113e",
+    "sha": "7c0c153d8a43867f6f871e44bca57dbf0ebb4ae0",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Added\n\n- **Sidebar Mica effect**: on Windows 11 22H2 and later, Settings > Appearance\n  can let the desktop's colours show softly through the sidebar. It is off by\n  default and takes effect after a restart of RustWTM. The OLED theme and\n  software rendering keep a solid sidebar. Thanks to @Phatdeptraiqua0807 (#15).\n\n### Changed\n\n- **Clearer sidebar**: pages are grouped as Monitor, Hardware, Apps, System and\n  Protect, so related pages stand together. Click a group's heading to fold it\n  away; RustWTM remembers it, and the page you are on always stays listed. No\n  page is hidden by itself. The idea came from @drizxy2 (#26).\n- **Missing CPU temperature is explained where you see it**: when the PawnIO\n  driver is not installed, Sensors & cooling says so in a coloured box in your\n  language, with a link to the driver and a button that copies its install\n  command (#31)."
+    "unreleased": "## v0.45.0 — In development\n\n[Release scope and validation](docs/0.45.0-review.md)\n\n### Added\n\n- **Sidebar Mica effect**: on Windows 11 22H2 and later, Settings > Appearance\n  can let the desktop's colours show softly through the sidebar. It is off by\n  default and takes effect after a restart of RustWTM. The OLED theme and\n  software rendering keep a solid sidebar. Thanks to @Phatdeptraiqua0807 (#15).\n\n### Changed\n\n- **Clearer sidebar**: pages are grouped as Monitor, Hardware, Apps, System and\n  Protect, so related pages stand together. Click a group's heading to fold it\n  away; RustWTM remembers it, and the page you are on always stays listed. No\n  page is hidden by itself. The idea came from @drizxy2 (#26).\n- **Missing CPU temperature is explained where you see it**: when the PawnIO\n  driver is not installed, Sensors & cooling says so in a coloured box in your\n  language, with a link to the driver and a button that copies its install\n  command (#31)."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-24T18:16:26.064Z",
-  "contentHash": "2c21bed40ccd35e8cb3d7e7a44e6a5a3e3bcda553525d9d942594863fa03ab1d"
+  "checkedAt": "2026-12-24T18:47:03.282Z",
+  "contentHash": "ee5e34ff0c5b7b3a665b033edaa9bc1a50eea9745d1a86db59f9157232aed462"
 }
