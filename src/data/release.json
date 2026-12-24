@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "29c4d777fc4038ed3fe0e9da157c9541095b2b3b",
+    "sha": "b02b6b74beeeb2c6353d4c5339c14713edf61f11",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Added\n\n- **Sidebar Mica effect**: on Windows 11 22H2 and later, Settings > Appearance\n  can let the desktop's colours show softly through the sidebar. It is off by\n  default and takes effect after a restart of RustWTM. The OLED theme and\n  software rendering keep a solid sidebar. Thanks to @Phatdeptraiqua0807 (#15)."
+    "unreleased": "### Added\n\n- **Sidebar Mica effect**: on Windows 11 22H2 and later, Settings > Appearance\n  can let the desktop's colours show softly through the sidebar. It is off by\n  default and takes effect after a restart of RustWTM. The OLED theme and\n  software rendering keep a solid sidebar. Thanks to @Phatdeptraiqua0807 (#15).\n\n### Changed\n\n- **Clearer sidebar**: pages are grouped as Monitor, Hardware, Apps, System and\n  Protect, so related pages stand together. Click a group's heading to fold it\n  away; RustWTM remembers it, and the page you are on always stays listed. No\n  page is hidden by itself. The idea came from @drizxy2 (#26)."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-24T13:07:25.455Z",
-  "contentHash": "dd21fb55ee3a2f9a909d75671f19645780e722fc484369d9598f0bfaa16a383c"
+  "checkedAt": "2026-12-24T15:19:46.678Z",
+  "contentHash": "3cd1be1c095cd10cfcd2b409407c882df8c156a22cf70f7f06d7fa775c64e93b"
 }
