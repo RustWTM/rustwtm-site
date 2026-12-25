@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "0d5a1472a7d6d244abac1a37daa13f33d52db9a6",
+    "sha": "5c0b44847b28be8d1c8e48ba733ede3e95412b5a",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Changed\n\n- **Less work under overload**: when the rescue core moves every program off\n  its processors, the service writes its crash record once per batch instead of\n  once per program. With 1,000 programs that was 1,000 file writes at the very\n  moment the CPU was full.\n- Recording events for the incident replay no longer reads through all of the\n  recorded events each time.\n- Rules without a condition watch for new programs with a list that Windows\n  gives about a hundred times faster, on Windows 11 24H2 with recent updates\n  and later.\n\n### Fixed\n\n- A sensor helper that keeps failing is started again after longer and longer\n  rests, up to ten minutes, instead of every 30 seconds. While a fan profile\n  is active it is still tried every 30 seconds.\n- Without that helper, NVIDIA readings are taken every five seconds instead of\n  every two: each one starts `nvidia-smi`.\n- **Limits** says when a limit has no effect because Windows does not let\n  RustWTM limit the program, as with Microsoft Defender."
+    "unreleased": "## v0.46.1 — In development\n\n[Release scope and validation](docs/0.46.1-review.md)\n\n### Changed\n\n- **Less work under overload**: when the rescue core moves every program off\n  its processors, the service writes its crash record once per batch instead of\n  once per program. With 1,000 programs that was 1,000 file writes at the very\n  moment the CPU was full.\n- Recording events for the incident replay no longer reads through all of the\n  recorded events each time.\n- Rules without a condition watch for new programs with a list that Windows\n  gives about a hundred times faster, on Windows 11 24H2 with recent updates\n  and later.\n\n### Fixed\n\n- **Sensors appear although a drive is slow to answer**: a sleeping or unusual\n  USB drive could hold up the sensor helper until it was stopped, so CPU, GPU\n  and fan readings were missing too. Drives are now loaded on their own.\n- A sensor helper that keeps failing is started again after longer and longer\n  rests, up to ten minutes, instead of every 30 seconds. While a fan profile\n  is active it is still tried every 30 seconds.\n- Without that helper, NVIDIA readings are taken every five seconds instead of\n  every two: each one starts `nvidia-smi`.\n- **Limits** says when a limit has no effect because Windows does not let\n  RustWTM limit the program, as with Microsoft Defender."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-25T16:55:25.524Z",
-  "contentHash": "a222944992f844c03081bf821e14d931368b4831260e479a62c3b00964883b1d"
+  "checkedAt": "2026-12-25T17:49:05.093Z",
+  "contentHash": "08629eb74f9671f3c3fe365e78b60b936b944c6925fda8226664877211583bd0"
 }
