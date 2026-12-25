@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "5c0b44847b28be8d1c8e48ba733ede3e95412b5a",
+    "sha": "fb0d0fd03dd57ae0dabec6ae8dd3bbea444e926a",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.46.2 — In development\n\n[Release scope and validation](docs/0.46.2-review.md)\n\n### Changed\n\n- **A window you do not see does less**: while RustWTM is minimized or in the\n  tray, it reads the full process list from the service only as often as\n  \"Minimized window refresh\" and \"Tray window refresh\" say, not every second.\n  The tray, the desktop monitor, notifications and the CPU alert keep their\n  pace, and the list is read at once when the window comes back.\n- With the desktop monitor open, a minimized window no longer lays out its\n  whole page each time.\n- **Fewer disk writes under overload**: while the rescue core confines new\n  programs, the service adds only those to its crash record and writes the\n  whole record at most every 30 seconds, not every time a program starts."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-25T18:29:12.630Z",
-  "contentHash": "4b415d96b0977fc0fb9ff50a36ce5ddac5d9c03c394a31a395fb1af6e5a22bd1"
+  "checkedAt": "2026-12-25T22:19:18.206Z",
+  "contentHash": "6327dcfbb8a28d560f547358d05354035c33c08e9754fbddeb63613965c4a169"
 }
