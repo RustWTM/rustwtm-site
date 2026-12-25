@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "3f3b3cc90592eb6326d851d3a3cc7f71c87eb72e",
+    "sha": "336a7f1584aaef79507675ea296e45bc0434401d",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Changed\n\n- **PawnIO is noticed after it is installed**: when the driver for CPU\n  temperature arrives while RustWTM runs, its sensor helper starts again by\n  itself after a few seconds. Restarting Windows or the RustWTM service should\n  no longer be needed (#31).\n- The setup guide opens on the first launch only. An update no longer reopens\n  it; Settings still does. Thanks to @Lib-LOCALE (#32).\n\n### Fixed\n\n- The theme, accent, table separators, table sorts, pins and notes survive an\n  update. They were saved under an identifier that can change with every build,\n  so a new version could not find them. Choices lost that way are found again.\n  Thanks to @Lib-LOCALE (#32).\n- One saved setting that cannot be read, for example from another version, no\n  longer resets all the others. It keeps its default, and the saved text is\n  backed up as `prefs_backup` before it is rewritten (#32)."
+    "unreleased": "## v0.46.0 — In development\n\n[Release scope and validation](docs/0.46.0-review.md)\n\n### Changed\n\n- **PawnIO is noticed after it is installed**: when the driver for CPU\n  temperature arrives while RustWTM runs, its sensor helper starts again by\n  itself after a few seconds. Restarting Windows or the RustWTM service should\n  no longer be needed (#31).\n- The setup guide opens on the first launch only. An update no longer reopens\n  it; Settings still does. Thanks to @Lib-LOCALE (#32).\n\n### Fixed\n\n- The theme, accent, table separators, table sorts, pins and notes survive an\n  update. They were saved under an identifier that can change with every build,\n  so a new version could not find them. Choices lost that way are found again.\n  Thanks to @Lib-LOCALE (#32).\n- One saved setting that cannot be read, for example from another version, no\n  longer resets all the others. It keeps its default, and the saved text is\n  backed up as `prefs_backup` before it is rewritten (#32)."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-25T11:48:36.817Z",
-  "contentHash": "0fda0de740ef63484784fb84bf8b2d5e25576ec66e0c9479519323a3cc1676ee"
+  "checkedAt": "2026-12-25T12:25:42.670Z",
+  "contentHash": "d8c8668ef6f58dc7e1a2c03aad438cfbb634d83a95237a0c6b0b1b51bf845926"
 }
