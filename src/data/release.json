@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "15fb810f24540cadad9cc1725e8c97b8a358f2d6",
+    "sha": "8b4b5f5df85bbcc92928beb8a9db0c056ed26ea5",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Changed\n\n- **PawnIO is noticed after it is installed**: when the driver for CPU\n  temperature arrives while RustWTM runs, its sensor helper starts again by\n  itself after a few seconds. Restarting Windows or the RustWTM service should\n  no longer be needed (#31)."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-25T00:19:56.230Z",
-  "contentHash": "82932744c86f3998c73b1fbad20d198bd7c462f119bafcbca22e8604ffe837d7"
+  "checkedAt": "2026-12-25T00:59:29.381Z",
+  "contentHash": "0fdf0efce9b99867459e4bf0110b91a334408f5491a8daf0ee05437261d0a4d1"
 }
