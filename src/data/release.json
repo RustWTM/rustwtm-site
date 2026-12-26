@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "81b80acd850cb61aa467c575f2b0b2878d060a06",
+    "sha": "d03cd0bacc1333591421f6f7647a61f069d50a73",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.46.6 — In development\n\n[Release scope and validation](docs/0.46.6-review.md)\n\n### Fixed\n\n- **Secrets in complicated quotes stay hidden** in what the assistant's\n  provider gets and in support bundles. When it is not clear where the quotes\n  around a password end, the rest of the line is hidden too.\n- A password that contains `;`, `,` or `&` is hidden as a whole, and so is the\n  word after `Bearer` or `Basic`.\n- Well-known keys (`ghp_…`, `sk-…`) are hidden inside a word too, as in\n  `--pat=ghp_…`."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-26T19:24:53.593Z",
-  "contentHash": "5dd4818fbbc3cbf6dd0f58b5e646ad3c1b802d277831da1ccf5a3e0c0e25d137"
+  "checkedAt": "2026-12-26T23:28:19.968Z",
+  "contentHash": "21398a73c604cd0823437451a9e7bf1cca54e7aedf64573c336de6a04120417b"
 }
