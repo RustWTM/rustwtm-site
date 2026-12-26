@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "3b51ffe9d37a3169d5e428d869b2875bb37e5553",
+    "sha": "37fa43fad1f69c8d7a81d4f294574c3fdbbca0e6",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.46.4 — In development\n\n[Release scope and validation](docs/0.46.4-review.md)\n\n### Fixed\n\n- **The last hour of the incident replay ends now**: its newest minute was\n  missing.\n- **A limit set by hand is applied whole or not at all**: when one half failed,\n  the other stayed in force. An invalid new limit no longer removes the one\n  before it.\n- A program that could not be given its cores is tried again once its entry on\n  the Cores page changes.\n- The graphs no longer show the same moment twice after connecting to the\n  service, and an old update check no longer replaces the answer of a newer\n  one.\n- Two windows that save settings at the same moment no longer disturb each\n  other.\n- After usage history could not be written, the next averages are right again.\n- The service records changed cores more completely, so more is given back after\n  a crash.\n- **Assistant**: a process ID that is not one is refused instead of ignored, a\n  cancelled question is not sent, and damaged tool arguments and empty refusals\n  are reported as what they are."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-26T01:11:08.937Z",
-  "contentHash": "47ae31f3e49b8deaae1de48df3b12e46d436da0b0583a02ae2084ede4c068e1e"
+  "checkedAt": "2026-12-26T01:48:13.256Z",
+  "contentHash": "87b59d66862143889921f4478685755a898478767130f1e91364d50cc24285e1"
 }
