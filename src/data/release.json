@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "fb0d0fd03dd57ae0dabec6ae8dd3bbea444e926a",
+    "sha": "3b51ffe9d37a3169d5e428d869b2875bb37e5553",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.46.3 — In development\n\n[Release scope and validation](docs/0.46.3-review.md)\n\n### Fixed\n\n- **Ending a process tree spares other programs**: when the process ID already\n  belonged to another program, or the target was a protected Windows process\n  under another name, child processes that were not the target's could be\n  ended.\n- A CPU or memory limit that could not be set no longer leaves the program\n  marked as limited.\n- The service no longer hangs while stopping if a connection fails at that\n  moment.\n- **Assistant**: a refused or cut-off reply of an OpenAI-compatible model no\n  longer runs tools; modules in folders such as `C:\\WindowsFake` are listed and\n  checked, not counted as Windows' own; a token count the provider does not\n  give is left out instead of shown as 0.\n- When the sensor helper stops with an error, that error is reported instead of\n  a closed pipe.\n- After a large request that failed, the window gives its memory back."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-25T22:52:12.219Z",
-  "contentHash": "b7d431d1bc70ca0e96d48b290087ac652cac01bac71617e133864ac2e7771eab"
+  "checkedAt": "2026-12-26T00:29:10.192Z",
+  "contentHash": "9c1409d59481a35daa76df03cad8718bdc77bf587f86840fbc904a00e6f21834"
 }
