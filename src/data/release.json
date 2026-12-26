@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "37fa43fad1f69c8d7a81d4f294574c3fdbbca0e6",
+    "sha": "81b80acd850cb61aa467c575f2b0b2878d060a06",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.46.5 — In development\n\n[Release scope and validation](docs/0.46.5-review.md)\n\n### Changed\n\n- **An open window is drawn about half as often** while nobody touches it, so\n  it costs the computer less. Columns no longer move while their numbers\n  change.\n- `wtm clean` refuses a category it does not know, and `wtm risk defender`\n  exits with 1 when the scan cannot run.\n\n### Fixed\n\n- **More secrets are hidden from the assistant's provider**: passwords in\n  quotes that contain spaces, and account folders with a space in their name.\n- An API key is sent only over HTTPS or to this computer, however the address\n  is written.\n- An Ollama or LM Studio server on another computer is no longer described as\n  local.\n- **Windows settings**: when a change cannot be undone, the error is shown and\n  the backup is kept for another try.\n- **Blocking a program in the firewall** is undone when only a part of it\n  worked, and a rule that could not be removed is reported.\n- Ending listed programs together with their child processes leaves Windows\n  services and RustWTM itself alone.\n- A rule keeps its place in the list when it is renamed.\n- A rule or core placement that waits for a condition to hold starts counting\n  again when the condition was interrupted."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-26T02:34:23.151Z",
-  "contentHash": "13a506c7ab53f799130755dce6f0bc18f3c82e18bdb3ba77031920ef5170be0c"
+  "checkedAt": "2026-12-26T18:37:13.368Z",
+  "contentHash": "77e2cbc20452e067befbf9f1deccabc37fc3bfa6c31a6ca6d0207869bf13330f"
 }
