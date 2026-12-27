@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "346cdab37f48a0cca6485e3fed0ba93311a08cbb",
+    "sha": "efc57fcf66366f7eea68de0c85c606b0e70deaa8",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.46.8 — In development\n\n[Release scope and validation](docs/0.46.8-review.md)\n\n### Changed\n\n- **The service rests on a busier computer too**: with the window closed or\n  minimized it reads the processes every two seconds up to 85 % CPU load, not\n  only up to 75 %.\n- **The temperature number in the tray costs less**: it is read every four\n  seconds instead of every two, because every device is asked for it. The\n  Sensors page and fan control keep their pace."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-27T13:46:18.111Z",
-  "contentHash": "78d93b0dff0bf49eed75f1a9e58a14c6909ff49ce83f5df54667df4e5ded4fbb"
+  "checkedAt": "2026-12-27T16:21:49.179Z",
+  "contentHash": "2c1cdf2dcf188997bd5bcac9003fd957c187f858da198bfb64deab2bae8a9087"
 }
