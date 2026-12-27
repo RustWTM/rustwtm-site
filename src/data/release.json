@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "d03cd0bacc1333591421f6f7647a61f069d50a73",
+    "sha": "346cdab37f48a0cca6485e3fed0ba93311a08cbb",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.46.7 — In development\n\n[Release scope and validation](docs/0.46.7-review.md)\n\n### Changed\n\n- **The service rests while nobody looks**: with the window closed or\n  minimized and the computer calm, it reads the processes every two seconds\n  instead of every second. It goes back to every second at once when the CPU\n  or memory gets busy or a limited app starts. The tray and the desktop monitor\n  then update every two seconds as well.\n- Reading the network adapters costs the service less. An adapter that has just\n  connected may appear up to five seconds later."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-27T00:13:35.861Z",
-  "contentHash": "b3bd4125243fb5fb2da2963007caafd8e7df0cd9abf32f6e3d3f292475a8db25"
+  "checkedAt": "2026-12-27T13:10:23.065Z",
+  "contentHash": "c4ddf31acf9d7be073421d0bc947f31f631f69ad68bcf7823293e64497195e8b"
 }
