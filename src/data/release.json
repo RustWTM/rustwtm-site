@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "efc57fcf66366f7eea68de0c85c606b0e70deaa8",
+    "sha": "9cecf6d0d7a89210ef7e82dede444beaafbbae3e",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "## v0.46.9 — In development\n\n[Release scope and validation](docs/0.46.9-review.md)\n\n### Fixed\n\n- **\"Visible window refresh\" now also lowers the load of the service**: the\n  window asked for every process each second, whatever was chosen. It now asks\n  as often as chosen, so with three seconds or more the service rests as it\n  does for a closed window. The graphs still get every reading, and after a\n  change you make the list is read every second for five seconds."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-27T17:05:37.316Z",
-  "contentHash": "3a4bcc99e67761fd56254603ad9e696c610af968a7786992bbe95319ed0e5f0d"
+  "checkedAt": "2026-12-28T09:49:04.432Z",
+  "contentHash": "56bbf3e1e5ca5331e5a9960ee90d9a93226cf990c531ab43272a2682cd94b33e"
 }
