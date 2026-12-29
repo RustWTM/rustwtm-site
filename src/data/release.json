@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "47393ca9ed6c1eee586d0036c036f5b11ca4b4af",
+    "sha": "1c88080b8ec771271397fe0c7e09193506c2652a",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Added\n\n- **What an interpreter runs**: in the process list, the rows of Python, Node,\n  Bun, Deno, Java, .NET, PowerShell and Windows Script Host name the script,\n  module or jar beside the program, such as `python.exe  chroma-mcp`. A script\n  with a general name such as `index.js` comes with its project's folder. Its\n  arguments are never shown there, as they can hold passwords."
+    "unreleased": "### Added\n\n- **What an interpreter runs**: in the process list, the rows of Python, Node,\n  Bun, Deno, Java, .NET, PowerShell and Windows Script Host name the script,\n  module or jar beside the program, such as `python.exe  chroma-mcp`. A script\n  with a general name such as `index.js` comes with its project's folder. Its\n  arguments are never shown there, as they can hold passwords.\n\n### Fixed\n\n- **GPUs that only compute are shown under Performance**, with their load and\n  memory: a second card such as an NVIDIA A2, whose driver runs it without\n  graphics (MCDM), was listed only under Hardware specifications."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-29T10:48:04.800Z",
-  "contentHash": "09ff4f7028c1cf0dc263a2335005cada6ff07fe51174339d5cc617316cbe0fcb"
+  "checkedAt": "2026-12-29T14:41:42.192Z",
+  "contentHash": "942a4905012f773598557e2fc7a87f58fc8b92396cfb9e382b83f552e46c076e"
 }
