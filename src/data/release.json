@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "7da1b29cc96890ddb262ec8902ab4cef16ed0a4b",
+    "sha": "090cfe38aa9a70358923c6e387e4e57a26031089",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Added\n\n- **What an interpreter runs**: in the process list, the rows of Python, Node,\n  Bun, Deno, Java, .NET, PowerShell and Windows Script Host name the script,\n  module or jar beside the program, such as `python.exe  chroma-mcp`. A script\n  with a general name such as `index.js` comes with its project's folder. Its\n  arguments are never shown there, as they can hold passwords.\n\n### Changed\n\n- **Users, Network, Services and Startup fit narrow windows better**: their\n  columns are narrower there, and the buttons that scroll to further columns\n  stand beside the table instead of over its rows.\n- The button that clears a search is inside the search field, so the filters\n  beside it no longer move.\n\n### Fixed\n\n- **GPUs that only compute are shown under Performance**, with their load and\n  memory: a second card such as an NVIDIA A2, whose driver runs it without\n  graphics (MCDM), was listed only under Hardware specifications.\n- **A damaged core placement record no longer gets lost**: it is kept under\n  another name, what the journal beside it holds is still given back, and\n  placement goes on. A record that another program has locked is read again\n  until it opens, and no app is placed while its placement cannot be recorded.\n- **Making a CPU or memory limit stricter starts its waiting time again**, so\n  the governor, the memory guard and the rescue core no longer act on load\n  measured against the old limit.\n- An app added to the rescue core's exceptions gets every core back at once.\n- An app that comes back just as its hold time ends waits the whole\n  `hold_secs` again before its cores are separated.\n- `?` in a rule's pattern matches one letter for names with `İ` too."
+    "unreleased": "### Added\n\n- **What an interpreter runs**: in the process list, the rows of Python, Node,\n  Bun, Deno, Java, .NET, PowerShell and Windows Script Host name the script,\n  module or jar beside the program, such as `python.exe  chroma-mcp`. A script\n  with a general name such as `index.js` comes with its project's folder. Its\n  arguments are never shown there, as they can hold passwords.\n\n### Changed\n\n- **Users, Network, Services and Startup fit narrow windows better**: their\n  columns are narrower there, and the buttons that scroll to further columns\n  stand beside the table instead of over its rows.\n- The button that clears a search is inside the search field, so the filters\n  beside it no longer move.\n\n### Fixed\n\n- **GPUs that only compute are shown under Performance**, with their load and\n  memory: a second card such as an NVIDIA A2, whose driver runs it without\n  graphics (MCDM), was listed only under Hardware specifications.\n- **A damaged core placement record no longer gets lost**: it is kept under\n  another name, what the journal beside it holds is still given back, and\n  placement goes on. A record that another program has locked is read again\n  until it opens, and no app is placed while its placement cannot be recorded.\n- **Making a CPU or memory limit stricter starts its waiting time again**, so\n  the governor, the memory guard and the rescue core no longer act on load\n  measured against the old limit.\n- An app that comes back just as its hold time ends waits the whole\n  `hold_secs` again before its cores are separated.\n- `?` in a rule's pattern matches one letter for names with `İ` too."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-29T17:41:42.960Z",
-  "contentHash": "3360e704616d3f36bc2aaea4a9bc0c51d3527a8c1e8f5326801c7c4ae2f1ffc5"
+  "checkedAt": "2026-12-29T17:43:55.709Z",
+  "contentHash": "cd0dbe493ac86c19483ebeb1d9cbf7aea80ef7c9b8eec8e3d49503314f59b42b"
 }
