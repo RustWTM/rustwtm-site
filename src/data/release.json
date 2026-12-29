@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "066d7b13dd7dca5089894385902a343e52aecdcf",
+    "sha": "47393ca9ed6c1eee586d0036c036f5b11ca4b4af",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Added\n\n- **What an interpreter runs**: in the process list, the rows of Python, Node,\n  Bun, Deno, Java, .NET, PowerShell and Windows Script Host name the script,\n  module or jar beside the program, such as `python.exe  chroma-mcp`. A script\n  with a general name such as `index.js` comes with its project's folder. Its\n  arguments are never shown there, as they can hold passwords."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-29T02:00:11.538Z",
-  "contentHash": "ad625517645127a88240f734999ed580a9e4619029d81c3edc95b9d609fd0533"
+  "checkedAt": "2026-12-29T10:48:04.800Z",
+  "contentHash": "09ff4f7028c1cf0dc263a2335005cada6ff07fe51174339d5cc617316cbe0fcb"
 }
