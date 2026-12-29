@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "c2986ca370f63e659a14f841c24c0687ed0cc336",
+    "sha": "066d7b13dd7dca5089894385902a343e52aecdcf",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Changed\n\n- **New colours and rounder corners** in the light and dark themes: a cooler\n  background, cards that stand out more, and calmer icons in the sidebar.\n- **The About page is easier to read**: version and update check at the top,\n  what is new right below, and the highlights as cards with icons.\n- **Docker and Automatic protection share a row** on a wide Overview when they\n  are next to each other.\n\n### Fixed\n\n- **The Live map no longer costs more beside another window**: it went on\n  drawing 15 times a second while you worked elsewhere. Now it moves only in\n  the window in use, like everything else that moves, and otherwise shows each\n  new reading once."
+    "unreleased": "## v0.46.10 — In development\n\n[Release scope and validation](docs/0.46.10-review.md)\n\n### Changed\n\n- **New colours and rounder corners** in the light and dark themes: a cooler\n  background, cards that stand out more, and calmer icons in the sidebar.\n- **The About page is easier to read**: version and update check at the top,\n  what is new right below, and the highlights as cards with icons.\n- **Docker and Automatic protection share a row** on a wide Overview when they\n  are next to each other.\n\n### Fixed\n\n- **The Live map no longer costs more beside another window**: it went on\n  drawing 15 times a second while you worked elsewhere. Now it moves only in\n  the window in use, like everything else that moves, and otherwise shows each\n  new reading once.\n- **The free memory beside \"System Toolkit\" is translated** on the Overview,\n  and shows the total too."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-29T00:58:15.178Z",
-  "contentHash": "d502bc4f003235a733f9d1c168d961d0cedd5837522d467a5effc0da4caf355c"
+  "checkedAt": "2026-12-29T01:33:39.365Z",
+  "contentHash": "5870f7bafdb0d575334cac5e4094f2242e90ef6fe70fa376673d67934a85209d"
 }
