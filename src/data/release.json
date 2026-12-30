@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "c3c36da3be16902a995fd4388c9f90d0a17e31e7",
+    "sha": "94c3e184dfa991d4929db941b11c51ba5196c977",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Fixed\n\n- **Scheduled tasks on a Windows that is not in English**: a disabled task was\n  shown as enabled, and a tweak that turns tasks off was never shown as\n  applied. Tasks whose name the console cannot write, such as an Arabic one,\n  can be switched on and off, and commands keep their quotes and commas. The\n  list, the tweaks and the security scan now read Task Scheduler itself\n  instead of the output of `schtasks`."
+    "unreleased": "### Fixed\n\n- **Scheduled tasks on a Windows that is not in English**: a disabled task was\n  shown as enabled, and a tweak that turns tasks off was never shown as\n  applied. Tasks whose name the console cannot write, such as an Arabic one,\n  can be switched on and off, and commands keep their quotes and commas. The\n  list, the tweaks and the security scan now read Task Scheduler itself\n  instead of the output of `schtasks`.\n- The security scan checks every program a scheduled task starts, not only the\n  first one.\n- The script of a Node process is named correctly when an option before it is\n  written with underscores, such as `--redirect_warnings`.\n- The command line refuses percentages just above 100, such as `100.000001`."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-30T11:53:55.823Z",
-  "contentHash": "7ebf5638ae3174d7c92fc53e16159df751ac5c7b8662fae07a5e0e04d7f31f1f"
+  "checkedAt": "2026-12-30T17:27:13.129Z",
+  "contentHash": "ab602f2aece013991c0a82a3590cdefdf57faf41c10f8b4b9dfc779e6b15b24f"
 }
