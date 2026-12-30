@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "d271ea066277c51aab372055472e33fdb703f3fb",
+    "sha": "c3c36da3be16902a995fd4388c9f90d0a17e31e7",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Fixed\n\n- **Scheduled tasks on a Windows that is not in English**: a disabled task was\n  shown as enabled, and a tweak that turns tasks off was never shown as\n  applied. Tasks whose name the console cannot write, such as an Arabic one,\n  can be switched on and off, and commands keep their quotes and commas. The\n  list, the tweaks and the security scan now read Task Scheduler itself\n  instead of the output of `schtasks`."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-30T01:18:42.099Z",
-  "contentHash": "751fdb5b73a2a2fc8a0de846a31fa059f7076216459b9847ceeb31c999103462"
+  "checkedAt": "2026-12-30T11:53:55.823Z",
+  "contentHash": "7ebf5638ae3174d7c92fc53e16159df751ac5c7b8662fae07a5e0e04d7f31f1f"
 }
