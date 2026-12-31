@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "94c3e184dfa991d4929db941b11c51ba5196c977",
+    "sha": "87c462fc404fb827f1598a14140c965bca59197d",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": "### Fixed\n\n- **Scheduled tasks on a Windows that is not in English**: a disabled task was\n  shown as enabled, and a tweak that turns tasks off was never shown as\n  applied. Tasks whose name the console cannot write, such as an Arabic one,\n  can be switched on and off, and commands keep their quotes and commas. The\n  list, the tweaks and the security scan now read Task Scheduler itself\n  instead of the output of `schtasks`.\n- The security scan checks every program a scheduled task starts, not only the\n  first one.\n- The script of a Node process is named correctly when an option before it is\n  written with underscores, such as `--redirect_warnings`.\n- The command line refuses percentages just above 100, such as `100.000001`."
+    "unreleased": "### Fixed\n\n- **Scheduled tasks on a Windows that is not in English**: a disabled task was\n  shown as enabled, and a tweak that turns tasks off was never shown as\n  applied. Tasks whose name the console cannot write, such as an Arabic one,\n  can be switched on and off, and commands keep their quotes and commas. The\n  list, the tweaks and the security scan now read Task Scheduler itself\n  instead of the output of `schtasks`.\n- The security scan checks every program a scheduled task starts, not only the\n  first one.\n- The script of a Node process is named correctly when an option before it is\n  written with underscores, such as `--redirect_warnings`.\n- The command line refuses percentages just above 100, such as `100.000001`.\n- Changing a rule, limit, pin or preset in the app keeps the comments you wrote\n  in `config.toml`. When two rules share a name, removing one no longer removes\n  both: the app asks you to give them different names first.\n- **Telegram**: replies with very long process names are cut to the size\n  Telegram accepts, `/info` with several exact matches lists only those, and\n  the buttons always show the PID.\n- **Disk activity by file**: when Windows reuses a file handle's address, the\n  earlier transfers stay with the earlier file.\n- A disk that takes the number of a removed one no longer gets the old disk's\n  name in the history.\n- The CPU temperature next to the clock is never taken from a graphics\n  processor.\n- **MCP server**: malformed requests get the matching error, and clients that\n  send no arguments as `null` are still answered.\n- **AI assistant**: reasoning that a local model never closes is not shown as\n  its answer, and a refusal is always shown as one.\n- Startup impact reads Windows' reports with comments, single quotes and\n  numeric character references too."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-30T17:27:13.129Z",
-  "contentHash": "ab602f2aece013991c0a82a3590cdefdf57faf41c10f8b4b9dfc779e6b15b24f"
+  "checkedAt": "2026-12-31T01:45:20.160Z",
+  "contentHash": "7217c4d046a4f782f41933732d84e80226d3189abd41656160a35e0beacb7005"
 }
