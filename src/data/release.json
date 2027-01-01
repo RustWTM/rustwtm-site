@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "1bec176ab91a7b907effe818dacd81b79988c3c1",
+    "sha": "2a6ab4e258e4de70e372d056e5edf97be92742ac",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Fixed\n\n- **Game mode started for things that are not games**: File Explorer's process\n  (which also draws the task switcher and Task View) and tools that cover the\n  screen for a few seconds started it, so background programs were slowed and\n  restored, and with `power_plan` on the power plan was switched twice, each\n  time. Windows' own shell no longer counts, and other apps count after 15\n  seconds of full screen without a break."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2026-12-31T18:13:52.674Z",
-  "contentHash": "105135a1bc0bd8f538591207f3a9594ab01e449434e80c2d09f01dfc4788ee0a"
+  "checkedAt": "2027-01-01T02:13:13.807Z",
+  "contentHash": "a8b9b13a4dcdaf6fdbbf2f15e74695c9345dc5ad5563f052712ffd1ac0165571"
 }
