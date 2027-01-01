@@ -199,9 +199,9 @@
     }
   ],
   "changelog": {
-    "sha": "167697c0ddec1843efa798c3c654b36053982bb1",
+    "sha": "bfb30f89276609960bb69ceeb9a0d21d8bf66bfa",
     "url": "https://github.com/RustWTM/RustWTM/blob/main/CHANGELOG.md",
-    "unreleased": ""
+    "unreleased": "### Added\n\n- **Arrow keys under Services, App history and Installed apps**: Up and Down,\n  Page Up and Page Down, Home and End move the selection, as under Startup.\n  App history loads the usage of the app you stop at. Services now highlights\n  the selected row.\n- **App icons under Startup**: each entry shows its program's icon, a shortcut\n  its own, and a Store app the one it has in Start.\n- **Icons that blend into the list**, such as a white logo in the light theme,\n  get a small plate behind them."
   },
   "presentation": {
     "schemaVersion": 1,
@@ -647,6 +647,6 @@
       }
     ]
   },
-  "checkedAt": "2027-01-01T13:55:08.330Z",
-  "contentHash": "5a30570a75a25605bd0546b98fa259817817abf66f2a39373d65a162980b7193"
+  "checkedAt": "2027-01-01T14:18:30.206Z",
+  "contentHash": "5d84857387655944827facd3e4bb6acd5b8d93fa075dc181cc379439a15e4e58"
 }
